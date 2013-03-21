@@ -1,5 +1,4 @@
 
-
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -10,7 +9,7 @@
 
 set JAVA_HOME and append maven to the PATH 
 
-installation steps:
+**installation steps:**
 
 clone webofneeds:
 	git clone https://github.com/researchstudio-sat/webofneeds.git
