@@ -1,4 +1,3 @@
-
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -63,7 +62,7 @@ it is time to deploy the war files
 	$ cd webofneeds/won-node-webapp/target
 	won.war
 	
-deploy won.war to a running tomcat instance
+deploy `won.war` to a running tomcat instance
 and point your browser to:
 
 	http://<hostname>:8080/won
