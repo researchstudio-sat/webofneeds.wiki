@@ -1,3 +1,5 @@
+
+
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -11,20 +13,20 @@ set JAVA_HOME and append maven to the PATH
 installation steps:
 
 clone webofneeds:
-    git clone https://github.com/researchstudio-sat/webofneeds.git
+	git clone https://github.com/researchstudio-sat/webofneeds.git
 
 and then fetch branch information:
-    git fetch origin
+	git fetch origin
 
 and change to branch devel:
-    git checkout devel
+	git checkout devel
 
 to get a well functioning database connection copy the file 
-    needserver.properties
+	needserver.properties
 from directory 
-    webofneeds/won-node/src/main/resources.localhost/
-to 
-    webofneeds/won-node/src/main/resources.lan/
+	webofneeds/won-node/src/main/resources.localhost/
+ to 
+	webofneeds/won-node/src/main/resources.lan/
 
 Enter your database properties and if necessary the hostname there.
 Untill now we've only used a postgresql database. 
@@ -36,32 +38,31 @@ SQL db configuration
 	db.sql.user=test
 	db.sql.password=test
 
-do the same with won-owner in
- 
-`webofneeds/won-owner/src/main/`
+do the same with won-owner in 
+	webofneeds/won-owner/src/main/
 
 now it is time to build this sweety
 go to the root directory
 check if there is a pom.xml
 if so, type: 
-`$ mvn install -P lan`
-
+	$ mvn install -P lan
+	
 be patient, it will take one or two minutes
 after the build-process terminated successful
 it is time to deploy the war files
 
-`$ cd webofneeds/won-node-webapp/target`
-`won.war`
+	$ cd webofneeds/won-node-webapp/target
+	won.war
 deploy won.war to a running tomcat instance
 and point your browser to:
-`http://<hostname>:8080/won`
+	http://<hostname>:8080/won
 
 do the same with the won-owner:
 
-`$ cd webofneeds/won-owner-webapp/target`
-`owner.war -> tomcat`
+	$ cd webofneeds/won-owner-webapp/target
+	owner.war -> tomcat
 
-`http://<hostname>:8080/owner`
+	http://<hostname>:8080/owner
 
 **** congratulation!!
  now you have both running, a won-node and a won-owner****
