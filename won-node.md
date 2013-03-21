@@ -1,4 +1,4 @@
-### prerequesites for won-node and won-owner:
+###### prerequesites for won-node and won-owner:
 
 jdk 1.6 or later
 tomcat 6 or later
