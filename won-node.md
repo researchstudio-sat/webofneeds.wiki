@@ -1,12 +1,13 @@
-###### prerequesites for won-node and won-owner:
+##### prerequesites for won-node and won-owner:
 
-jdk 1.6 or later
-tomcat 6 or later
-maven 2 or later
-postgresql 9
-git 
+	jdk 1.6 or later
+	tomcat 6 or later
+	maven 2 or later
+	postgresql 9
+	git 
+ 
 
-set JAVA_HOME and append maven to the PATH 
+###### set JAVA_HOME and append maven to the PATH 
 
 *installation steps*:
 
