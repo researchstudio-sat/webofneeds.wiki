@@ -1,5 +1,4 @@
 
-
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -33,12 +32,13 @@ Untill now we've only used a postgresql database.
 But we are confident that mysql or any other relational database will also work.
 
 SQL db configuration
-`db.sql.jdbcDriverClass=org.postgresql.Driver
-db.sql.jdbcUrl=jdbc:postgresql://localhost/NeedDataBase
-db.sql.user=test
-db.sql.password=test`
+	db.sql.jdbcDriverClass=org.postgresql.Driver
+	db.sql.jdbcUrl=jdbc:postgresql://localhost/NeedDataBase
+	db.sql.user=test
+	db.sql.password=test
 
-do the same with won-owner in 
+do the same with won-owner in
+ 
 `webofneeds/won-owner/src/main/`
 
 now it is time to build this sweety
