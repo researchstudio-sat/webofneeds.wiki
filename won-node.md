@@ -11,6 +11,7 @@ set JAVA_HOME and append maven to the PATH
 **installation steps:**
 
 clone webofneeds:
+
 	git clone https://github.com/researchstudio-sat/webofneeds.git
 
 and then fetch branch information:
