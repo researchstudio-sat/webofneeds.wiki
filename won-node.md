@@ -1,5 +1,4 @@
 
-
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -37,6 +36,7 @@ SQL db configuration
 	db.sql.jdbcUrl=jdbc:postgresql://localhost/NeedDataBase
 	db.sql.user=test
 	db.sql.password=test
+
 
 do the same with won-owner in 
 	webofneeds/won-owner/src/main/
