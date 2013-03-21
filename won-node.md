@@ -6,10 +6,10 @@
 	postgresql 9
 	git 
  
- set JAVA_HOME and append maven to the PATH 
+set JAVA_HOME and append maven to the PATH 
 
-######installation steps:
-
+###### installation steps:
+`git fetch origin`
 clone webofneeds:
 git clone https://github.com/researchstudio-sat/webofneeds.git
 
