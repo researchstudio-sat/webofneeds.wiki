@@ -1,4 +1,3 @@
-
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -12,20 +11,20 @@ set JAVA_HOME and append maven to the PATH
 installation steps:
 
 clone webofneeds:
-`git clone https://github.com/researchstudio-sat/webofneeds.git`
+    git clone https://github.com/researchstudio-sat/webofneeds.git
 
 and then fetch branch information:
-`git fetch origin`
+    git fetch origin
 
 and change to branch devel:
-`git checkout devel`
+    git checkout devel
 
 to get a well functioning database connection copy the file 
-`needserver.properties `
+    needserver.properties
 from directory 
-`webofneeds/won-node/src/main/resources.localhost/`
- to 
-`webofneeds/won-node/src/main/resources.lan/`
+    webofneeds/won-node/src/main/resources.localhost/
+to 
+    webofneeds/won-node/src/main/resources.lan/
 
 Enter your database properties and if necessary the hostname there.
 Untill now we've only used a postgresql database. 
