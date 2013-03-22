@@ -37,13 +37,13 @@ Enter your database properties and if necessary the hostname there.
 Untill now we've only used a postgresql database.  
 But we are confident that mysql or any other relational database will also work.
 
-Replace localhost with the name of the computer, where 
+Replace <localhost> with the name of the computer, where your  
 won-node is running:
     
         uri.prefix=http://<localhost>:8080/won
 
 
-SQL db configuration
+SQL db configuration:
 
 	db.sql.jdbcDriverClass=org.postgresql.Driver
 	db.sql.jdbcUrl=jdbc:postgresql://localhost/NeedDataBase
@@ -52,7 +52,7 @@ SQL db configuration
 
 
 
-do the same with won-owner  
+**do the same with won-owner**  
 copy:
 
 	owner.properties
