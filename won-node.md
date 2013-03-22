@@ -14,7 +14,7 @@ clone webofneeds:
 
 	git clone https://github.com/researchstudio-sat/webofneeds.git
 
-and then fetch branch information:
+and then fetch * * * branch information:
 
 	git fetch origin
 
@@ -22,7 +22,7 @@ and change to branch devel:
 
 	git checkout devel
 
-to get a well functioning ** database connection copy the file 
+to get a well functioning database connection copy the file 
 
 	needserver.properties
 	
