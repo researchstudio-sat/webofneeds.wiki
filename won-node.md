@@ -38,7 +38,7 @@ Enter your database properties and if necessary the hostname there.
 Untill now we've only used a postgresql database.   
 But we are confident that mysql or any other relational database will also work.
 
-SQL db configuration
+SQL db configuration:
 
 	db.sql.jdbcDriverClass=org.postgresql.Driver
 	db.sql.jdbcUrl=jdbc:postgresql://localhost/NeedDataBase
@@ -49,9 +49,9 @@ do the same with won-owner in
 
 	webofneeds/won-owner/src/main/
 
-now it is time to build this sweety
-go to the root directory
-check if there is a pom.xml
+now it is time to build this sweety  
+go to the root directory  
+check if there is a pom.xml  
 if so, type: 
 
 	$ mvn install -P lan
@@ -63,7 +63,7 @@ it is time to deploy the war files
 	$ cd webofneeds/won-node-webapp/target
 	won.war
 	
-deploy `won.war` to a running tomcat instance
+deploy `won.war` to a running tomcat instance  
 and point your browser to:
 
 	http://<hostname>:8080/won
@@ -75,6 +75,6 @@ do the same with the won-owner:
 
 	http://<hostname>:8080/owner
 
-**** congratulation!!
+**** congratulation!!  
  now you have both running, a won-node and a won-owner****
 
