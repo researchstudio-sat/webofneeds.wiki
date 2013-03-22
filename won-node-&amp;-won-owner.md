@@ -37,6 +37,12 @@ Enter your database properties and if necessary the hostname there.
 Untill now we've only used a postgresql database.  
 But we are confident that mysql or any other relational database will also work.
 
+Replace localhost with the name of the computer, where 
+won-node is running:
+    
+        uri.prefix=http://<localhost>:8080/won
+
+
 SQL db configuration
 
 	db.sql.jdbcDriverClass=org.postgresql.Driver
@@ -44,10 +50,14 @@ SQL db configuration
 	db.sql.user=test
 	db.sql.password=test
 
+
+
 do the same with won-owner  
 copy:
 
 	owner.properties
+
+from:
 
 	webofneeds/won-owner/src/main/resources.localhost
 	
@@ -55,16 +65,19 @@ to:
 
 	webofneeds/won-owner/src/main/resources.lan
 
-now it is time to build this sweety  
-go to the root directory  
-check if there is a pom.xml  
-if so, type: 
+and set DB-Connection-Properties and Hostname as in
+needserver.properties above.
+
+Now it is time to build this sweety.  
+Go to the root directory and  
+check if there is a pom.xml.  
+If so, type: 
 
 	$ mvn install -P lan
 	
-be patient, it will take one or two minutes  
-after the build-process terminated successful  
-it is time to deploy the war files
+Be patient, it will take one or two minutes.  
+After the build-process terminated successful,  
+it is time to deploy the war files:
 
 	$ cd webofneeds/won-node-webapp/target
 	won.war
