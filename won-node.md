@@ -14,7 +14,7 @@ clone webofneeds:
 
 	git clone https://github.com/researchstudio-sat/webofneeds.git
 
-and then fetch - - - branch information:
+and then fetch<br> branch information:
 
 	git fetch origin
 
