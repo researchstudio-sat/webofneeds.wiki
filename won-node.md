@@ -56,9 +56,11 @@ if so, type:
 
 	$ mvn install -P lan
 	
-> be patient, it will take one or two minutes
-> after the build-process terminated successful
-> it is time to deploy the war files
+be patient, it will take one or two minutes
+
+after the build-process terminated successful
+
+it is time to deploy the war files
 
 	$ cd webofneeds/won-node-webapp/target
 	won.war
