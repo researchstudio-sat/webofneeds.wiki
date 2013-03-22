@@ -48,6 +48,7 @@ do the same with won-owner
 copy:
 
 	owner.properties
+
 	webofneeds/won-owner/src/main/resources.localhost
 	
 to:
