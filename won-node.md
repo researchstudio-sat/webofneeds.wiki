@@ -14,7 +14,7 @@ clone webofneeds:
 
 	git clone https://github.com/researchstudio-sat/webofneeds.git
 
-and then fetch<br> branch information:
+and then fetch branch information:
 
 	git fetch origin
 
@@ -34,8 +34,8 @@ from directory
  
 	webofneeds/won-node/src/main/resources.lan/
 
-Enter your database properties and if necessary the hostname there.
-Untill now we've only used a postgresql database. 
+Enter your database properties and if necessary the hostname there.  
+Untill now we've only used a postgresql database.   
 But we are confident that mysql or any other relational database will also work.
 
 SQL db configuration
