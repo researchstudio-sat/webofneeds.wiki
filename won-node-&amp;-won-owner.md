@@ -1,4 +1,3 @@
-
 **prerequesites for won-node and won-owner**:
 
 	jdk 1.6 or later
@@ -34,8 +33,8 @@ from directory
  
 	webofneeds/won-node/src/main/resources.lan/
 
-Enter your database properties and if necessary the hostname there.
-Untill now we've only used a postgresql database. 
+Enter your database properties and if necessary the hostname there.  
+Untill now we've only used a postgresql database.  
 But we are confident that mysql or any other relational database will also work.
 
 SQL db configuration
