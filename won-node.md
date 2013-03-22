@@ -22,7 +22,7 @@ and change to branch devel:
 
 	git checkout devel
 
-to get a well functioning database connection copy the file 
+to get a well functioning ** database connection copy the file 
 
 	needserver.properties
 	
