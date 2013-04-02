@@ -6,7 +6,7 @@
 
 #### lets go
 
-# build siren (see github)
+###### build siren (see github)
 
 	git clone git://github.com/rdelbru/SIREn.git
 	
@@ -15,24 +15,22 @@ get the latest branch (wip-0.2.3):
 	git fetch origin
 	git checkout wip-0.2.3
 
-# add folder /webofneeds to SIREn/siren-solr/
+add folder 
 
+	/webofneeds 
+to  
+	SIREn/siren-solr/
 
-	/*
-	*	
-	*	zu klärende frage: wo wird wann siren zu webofneeds hinzugefügt 
-	*	
-	*/
-
-# go to webofneeds/webofneeds/won-matchr-solr
-# and build 
+go to  
+	webofneeds/webofneeds/won-matchr-solr  
+and build  
 	cd won-siren-solr
 	mvn assembly:assembly -DdescriptorId=jar-with-dependencies
 	cp target/solr-jar-with-dependencies.jar to [siren-dir]/siren-solr/webofneeds/
 
-# add configuration entry to siren/solr:
+add configuration entry to siren/solr:  
 	cd [siren-dir]/siren-solr/example/solr/conf
-# edit solrconfig.xml - add this snippet inside the <config> ... </config> element:
+edit solrconfig.xml - add this snippet inside the <config> ... </config> element:  
 
 	<requestHandler name="mlt" class="solr.MoreLikeThisHandler" />
 	<lib dir="../../webofneeds" regex=".*\.jar" />
@@ -40,10 +38,10 @@ get the latest branch (wip-0.2.3):
 		<listener event="postCommit" class="won.matcher.solr.UpdateListener" />
 	</updateHandler>
 
-# and now it is time to run ldspider
-# go to directory webofneeds/ldspider
-# and check if there is ldspider-trunk.jar
-# if so, type:
+and now it is time to run ldspider  
+go to directory webofneeds/ldspider  
+and check if there is ldspider-trunk.jar  
+if so, type:  
 
-java -jar ldspider-trunk.jar -c 10 -s seed.txt -osi http://sat001:8080/siren -f http://www.w3.org/2000/01/rdf-schema#member -f http://www.webofneeds.org/model/belongsToNeed -f http://www.webofneeds.org/model/remoteConnection -f http://www.webofneeds.org/model/remoteNeed -f http://www.webofneeds.org/model/hasConnections
+	java -jar ldspider-trunk.jar -c 10 -s seed.txt -osi http://sat001:8080/siren -f http://www.w3.org/2000/01/rdf-schema#member -f http://www.webofneeds.org/model/belongsToNeed -f http://www.webofneeds.org/model/remoteConnection -f http://www.webofneeds.org/model/remoteNeed -f http://www.webofneeds.org/model/hasConnections
 	
