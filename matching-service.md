@@ -19,16 +19,20 @@ add folder
 
 	/webofneeds 
 to  
+
 	SIREn/siren-solr/
 
 go to  
+
 	webofneeds/webofneeds/won-matchr-solr  
 and build  
+
 	cd won-siren-solr
 	mvn assembly:assembly -DdescriptorId=jar-with-dependencies
 	cp target/solr-jar-with-dependencies.jar to [siren-dir]/siren-solr/webofneeds/
 
 add configuration entry to siren/solr:  
+
 	cd [siren-dir]/siren-solr/example/solr/conf
 edit solrconfig.xml - add this snippet inside the <config> ... </config> element:  
 
