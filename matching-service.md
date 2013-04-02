@@ -1,5 +1,5 @@
 ##### prerequesites
 [siren](http://siren.sindice.com/)  
-[triplestore(virtuoso)](http://virtuoso.openlinksw.com/)  
-[solr](http://lucene.apache.org/solr/)  
+[triplestore(virtuoso)](http://virtuoso.openlinksw.com/) (for now there is no need for a triplestore, but we will use it later)  
+[solr](http://lucene.apache.org/solr/) (we use solr coming with siren)  
 [ldspider](https://code.google.com/p/ldspider/)  
