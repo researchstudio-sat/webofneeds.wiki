@@ -24,10 +24,10 @@ to
 
 go to  
 
-	webofneeds/webofneeds/won-matchr-solr  
+	webofneeds/webofneeds/won-matcher-solr  
 and build  
 
-	cd won-siren-solr
+	cd won-matcher-solr
 	mvn assembly:assembly -DdescriptorId=jar-with-dependencies
 	cp target/solr-jar-with-dependencies.jar to [siren-dir]/siren-solr/webofneeds/
 
@@ -47,5 +47,6 @@ go to directory webofneeds/ldspider
 and check if there is ldspider-trunk.jar  
 if so, type:  
 
-	java -jar ldspider-trunk.jar -c 10 -s seed.txt -osi http://sat001:8080/siren -f http://www.w3.org/2000/01/rdf-schema#member -f http://www.webofneeds.org/model/belongsToNeed -f http://www.webofneeds.org/model/remoteConnection -f http://www.webofneeds.org/model/remoteNeed -f http://www.webofneeds.org/model/hasConnections
-	
+	java -jar ldspider-trunk.jar -c 10 -s seed.txt -osi http://localhost:8080/siren -f http://www.w3.org/2000/01/rdf-schema#member -f http://www.webofneeds.org/model/belongsToNeed -f http://www.webofneeds.org/model/remoteConnection -f http://www.webofneeds.org/model/remoteNeed -f http://www.webofneeds.org/model/hasConnections
+
+a further list of options you find here: [https://code.google.com/p/ldspider/wiki/GettingStartedCommandLine](https://code.google.com/p/ldspider/wiki/GettingStartedCommandLine)	
