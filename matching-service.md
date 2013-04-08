@@ -1,7 +1,3 @@
-*********************************************************************
-***********              matching service         *******************
-*********************************************************************
-
 ## Matching Service
 
 ##### prerequesites
@@ -12,17 +8,17 @@
 
 #### lets go
 
-Let's start with SIREn. SIREn was made for better pushing Linked Data into 
-Solr. For detailed information about SIREn please 
-have a look at: http://siren.sindice.com/
-First and foremost you have to clone SIREn from github:
+Let's start with SIREn. SIREn was made for better pushing Linked Data into   
+Solr. For detailed information about SIREn please  
+have a look at: http://siren.sindice.com/  
+First and foremost you have to clone SIREn from github:  
 
 	git clone git://github.com/rdelbru/SIREn.git
 
-With it you have the master branch. But the current up-to-date 
-branch is wip-0.2.3, there is a fixed dependency what 
-have not been merged in the master branch yet. 
-However, get that shit now: 
+With it you have the master branch. But the current up-to-date  
+branch is wip-0.2.3, there is a fixed dependency what  
+have not been merged in the master branch yet.  
+However, get that shit now:  
 
 	git fetch origin
 	git checkout wip-0.2.3
@@ -39,7 +35,7 @@ If you done all alright, you might find the following path:
 
 	SIREn/siren-solr/webofneeds
 	
-For a short time we change to our recently build 
+For a short time we change to our recently build  
 webofneeds-repository:
 
 	cd webofneeds/webofneeds/won-matcher-solr
@@ -48,7 +44,7 @@ and build a jar-file:
 
 	mvn assembly:assembly -DdescriptorId=jar-with-dependencies
 
-This we copy from directory /target to the above-created directory:
+This we copy from directory /target to the above-created directory:  
 
 	cp target/solr-jar-with-dependencies.jar SIREn/siren-solr/webofneeds/
 	
@@ -68,9 +64,9 @@ and add the following code-snippet in the space of <config> ... </config> tags:
 		<listener event="postCommit" class="won.matcher.solr.UpdateListener" />
 	</updateHandler>
 	
-And last, we run ldspider.
-The thought is, ldspider crawls and crawls the won-nodes and feeds siren/solr with
-the Information found on these servers.
+And last, we run ldspider.  
+The thought is, ldspider crawls and crawls the won-nodes and feeds siren/solr with  
+the Information found on these servers.  
 On commandline type:
 
 	java -jar ldspider-trunk.jar -c 10 -s seed.txt -osi http://localhost:8080/siren -f http://www.w3.org/2000/01/rdf-schema#member -f http://www.webofneeds.org/model/belongsToNeed -f http://www.webofneeds.org/model/remoteConnection -f http://www.webofneeds.org/model/remoteNeed -f http://www.webofneeds.org/model/hasConnections
