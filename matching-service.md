@@ -18,7 +18,6 @@ First and foremost you have to clone SIREn from github:
 With this, you have the master branch. As however the current up-to-date  
 branch is wip-0.2.3, there is a fixed dependency that  
 has not been merged in the master branch yet.  
-However, get that shit now:  
 
 	git fetch origin
 	git checkout wip-0.2.3
