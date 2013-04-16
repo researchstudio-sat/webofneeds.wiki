@@ -7,6 +7,7 @@ If you run your project and encounter a "Out of memory" error you should probabl
 ## icu4j: Invalid byte tag in constant pool
 
 If you get a compile error like below <ou can just ignore it. There is a corrupt `.class` file in the maven dependencies and will go away with future updates and everything is OK untill you use it, but you won't. This will only affect Chinese speaking users since it is the `LocaleElements_zh__PINYIN.class` file for Pinyin.
+Another possibility is to find the icu4j `.jar` file and delete the `LocaleElements_zh__PINYIN.class` file. This is a quick and dirty hack, but it works.
 
     Apr 16, 2013 2:07:59 PM org.apache.catalina.startup.ContextConfig processAnnotationsJar
     SEVERE: Unable to process Jar entry [com/ibm/icu/impl/data/LocaleElements_zh__PINYIN.class] from Jar [jar:file:/C:/DATA/atus/Code/webofneeds/webofneeds/won-node-webapp/target/won/WEB-INF/lib/icu4j-2.6.1.jar!/] for annotations
