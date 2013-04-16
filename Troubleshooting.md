@@ -1,0 +1,29 @@
+## Out of memory error
+
+If you run your project and encounter a "Out of memory" error you should probably add this to your run configuration:
+
+    -XX:MaxPermSize=128M
+
+## icu4j: Invalid byte tag in constant pool
+
+If you get a compile error like below <ou can just ignore it. There is a corrupt `.class` file in the maven dependencies and will go away with future updates and everything is OK untill you use it, but you won't. This will only affect Chinese speaking users since it is the `LocaleElements_zh__PINYIN.class` file for Pinyin.
+
+    Apr 16, 2013 2:07:59 PM org.apache.catalina.startup.ContextConfig processAnnotationsJar
+    SEVERE: Unable to process Jar entry [com/ibm/icu/impl/data/LocaleElements_zh__PINYIN.class] from Jar [jar:file:/C:/DATA/atus/Code/webofneeds/webofneeds/won-node-webapp/target/won/WEB-INF/lib/icu4j-2.6.1.jar!/] for annotations
+    org.apache.tomcat.util.bcel.classfile.ClassFormatException: Invalid byte tag in constant pool: 60
+    at org.apache.tomcat.util.bcel.classfile.Constant.readConstant(Constant.java:133)
+    at org.apache.tomcat.util.bcel.classfile.ConstantPool.<init>(ConstantPool.java:60)
+
+More info about this error can be found at: 
+* http://stackoverflow.com/questions/6751920/tomcat-7-servlet-3-0-invalid-byte-tag-in-constant-pool
+* http://maven.40175.n5.nabble.com/Problem-when-mvn-site-site-Generating-quot-Dependencies-quot-report-td113470.html
+* http://jira.codehaus.org/browse/MPIR-142
+
+## won.protocol.exception.RDFStorageException: Could not create File!
+
+This means that Tomcat could not access the temp directory where it stores the `.ttl` files. This is either the `TMP` global variable or the `%tomcat_dir%/tmp` directory. The problem is that the first one is usually 
+located in `C:/WINDOWS/TEMP` and (if you installed Tomcat to `C:/Program Files/`) the second one is in `C:/Program files/apache-tomcat/temp/`. Unless you are an admin you will not have access to any of these.
+You can either grant your user access to one of these directories or change the directory in `won-node/src/main/resources.localhost/` by changing the `rdf.file.path`.
+Check the error message for the actual directory in question. Expect something like
+
+    Caused by: java.io.FileNotFoundException: C:\Program Files\apache-tomcat-7.0.35\temp\1.ttl (Access denied)
