@@ -75,9 +75,10 @@ If so, type:
 
 	$ mvn install -P lan
 	
-This will build the war file using the 'lan' profile.
+This will build the war file using the `lan` profile.
 Be patient, it will take a couple of minutes.
-PROTIP: using the 'lan' profile causes the `resources.lan` folder to be used instead of the `resources.localhost` folder. If you want to achieve this without building (which will save you a couple of minutes), just copy the content of the `resources.lan` folder to the folder `<TOMCAT_HOME>/webapps/won-node/WEB-INF/classes/override` (which you might have to create first) and restart the webapp.
+
+PROTIP: using the `lan` profile causes the `resources.lan` folder to be used instead of the `resources.localhost` folder. If you want to achieve this without building (which will save you a couple of minutes), just copy the content of the `resources.lan` folder to the folder `<TOMCAT_HOME>/webapps/won-node/WEB-INF/classes/override` (which you might have to create first) and restart the webapp.
   
 After the build-process terminated successful,  
 it is time to deploy the war files:
