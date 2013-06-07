@@ -3,9 +3,7 @@ There are several profiles available for building in Maven:
 * copy-module-dependencies
 * copy-project-dependencies
 * skip-dependencies
-* lan
 * localhost
-* forServer
 * no-warn
 * run-tests
 * skip-tests-localhost
@@ -32,11 +30,7 @@ This profile marks all dependencies in `won-owner-webapp` and `won-owner-webapp`
 
 ## Server
 
-### `lan`
-
 ### `localhost`
-
-### `forServer`
 
 ## `no-warn`
 
