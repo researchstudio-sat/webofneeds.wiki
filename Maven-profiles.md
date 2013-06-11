@@ -52,6 +52,8 @@ Second, you will need to copy the `.properties` files found at [/won-node-webapp
 
 Third, you will need to set up a tomcat user and give him `manager-script` permission. For details please check the Tomcat 7 documentation and [cargo Tomcat 7 documentation](http://cargo.codehaus.org/Tomcat+7.x)
 
+Now you can deploy your webapps with just one command: `mvn clean integration-test -P skip-dependencies,server.serverName`
+
 ### `localhost`
 
 Builds `won-node-webapp` and `won-owner-webapp` for deployment on your local machine.
