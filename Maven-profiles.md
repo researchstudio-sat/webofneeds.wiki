@@ -17,7 +17,7 @@ Building the webapps can take a very long time because of a large number of depe
 Our suggestion is:
 * use the `copy-project-dependencies` profile the first time
 * copy the dependencies to Tomcat's shared library directory (see Tomcat [documentation](http://tomcat.apache.org/tomcat-6.0-doc/appdev/deployment.html#Shared_Library_Files)) 
-* and then every subsequent time you can use the `skip-dependencies` profile and deploy the webapp package without the dependencies.
+* and then every subsequent time you can use the `skip-dependencies` profile and deploy the webapp package without the dependencies. This way, the webapps pull in the required project jars (won-*.jar) from your local repository. This means that those have to be rebuilt if they change.
 
 ### `copy-module-dependencies`
 This profile marks all dependencies in `won-node-webapp` and `won-owner-webapp` modules as `provided` which causes the dependencies not to be included in the packaged file. Instead it utilizes the maven plugin `maven-dependency-plugin` and copies the dependencies into a `copiedDependencies` folder inside the project build directory. The contents of this folder can then be copied to Tomcat's shared libraries folder. This way you can avoid always copying the same dependencies when deploying your webapp.
