@@ -34,7 +34,7 @@ Now you have to do this:
 
 `mvn clean install -Pskip-dependencies` or
 
-`mvn clean install deploy -Pskip-dependencies` if you want to deploy in one go.
+`mvn clean install deploy -Pskip-dependencies,<serverprofile>` if you want to deploy in one go. Note the section about the server profile [below](Building-With-Maven#server).
 
 # More details
 ## Maven profiles overview
