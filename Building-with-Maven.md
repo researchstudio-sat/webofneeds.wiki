@@ -37,8 +37,8 @@ Now you have to do this:
 # More details
 ## Maven profiles overview
 There are several profiles available for building in Maven:
-* `copy-module-dependencies` - copies dependencies to <module-dir>/target/copiedDependencies in lifecycle phase `verify`
-* `copy-project-dependencies` - copies dependencies to <exec-dir>/target/copiedDependencies in lifecycle phase `verify`
+* `copy-module-dependencies` - copies dependencies to `<module-dir>/target/copiedDependencies` in lifecycle phase `verify`
+* `copy-project-dependencies` - copies dependencies to `<exec-dir>/target/copiedDependencies` in lifecycle phase `verify`
 * `skip-dependencies` - sets many dependencies' scopes to `provided`. Causes faster builds with smaller war files.
 * `localhost` (active by default) - assumes resources in `src/main/resources.localhost`
 * `no-warn` - suppresses warnings
