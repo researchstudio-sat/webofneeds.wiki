@@ -16,9 +16,9 @@ If you've provided all the necessary configuration (see [below](Building-With-Ma
 ## Building quickly (includes a manual configuration step)
 As we said above, the war files you get with `mvn install` are huge and the build takes long because of a large number of dependencies that have to be copied to the `lib` folder each time. Here's the fix:
 * go to `won-owner-webapp` and do
-`mvn clean install -Pcopy-project-dependencies -Pskip-dependencies`
+`mvn clean install -Pcopy-module-dependencies -Pskip-dependencies`
 * then to to `won-node-webapp` and do
-`mvn clean install -Pcopy-project-dependencies -Pskip-dependencies`
+`mvn clean install -Pcopy-module-dependencies -Pskip-dependencies`
 
 This does two things:
 
