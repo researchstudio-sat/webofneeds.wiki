@@ -6,7 +6,7 @@ To build the project, go to the webofneeds folder and type
 
 This will build the whole project and package the webapps. 
 
-WARNING: the artifacts (war files) will be **huge** and take a **long time** to build. See below for a fix.
+WARNING: the artifacts (war files) will be **huge** and take a **long time** to build. See [below](wiki/BuildingWithMaven#Building-Quickly) for a fix.
 
 ## Deploying to tomcat etc
 If you've provided all the necessary configuration (see [below](Building-With-Maven#server)), you can deploy the artifacts with the command
