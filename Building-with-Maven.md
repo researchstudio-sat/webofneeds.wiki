@@ -9,7 +9,7 @@ This will build the whole project and package the webapps.
 WARNING: the artifacts (war files) will be **huge** and take a **long time** to build. See below for a fix.
 
 ## Deploying to tomcat etc
-If you've provided all the necessary configuration (see [below](#server)), you can deploy the artifacts with the command
+If you've provided all the necessary configuration (see [below](server)), you can deploy the artifacts with the command
 
 `mvn deploy`
 
