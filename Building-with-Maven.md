@@ -22,7 +22,7 @@ As we said above, the war files you get with `mvn install` are huge and the buil
 
 This does two things:
 
-1. All the **dependencies are copied** to `<basedir>/target/copiedDependencies`
+1. All the **dependencies are copied** to `<module-dir>/target/copiedDependencies`
 2. The war files are built **without the dependencies** (except for those from within the project)
 
 Now you have to do this:
