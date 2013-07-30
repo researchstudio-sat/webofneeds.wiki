@@ -8,5 +8,5 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 
 ### Development Guidelines
 * [Logging](wiki/Logging)
-* [Building with maven profiles](wiki/Maven-profiles)
+* [Building with maven profiles](wiki/Building-With-Maven-profiles)
 
