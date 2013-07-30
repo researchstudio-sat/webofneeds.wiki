@@ -20,12 +20,12 @@ As we said above, the war files you get with `mvn install` are huge and the buil
 
 This does two things:
 
-1. All the dependencies are copied to <basedir>/target/copiedDependencies
-2. The war files are build without the dependencies (except for those from within the project)
+1. All the **dependencies are copied** to `<basedir>/target/copiedDependencies`
+2. The war files are build **without the dependencies** (except for those from within the project)
 
 Now you have to do this:
 
-1. Copy the dependencies to your tomcat's shared libraries folder (see Tomcat [documentation](http://tomcat.apache.org/tomcat-6.0-doc/appdev/deployment.html#Shared_Library_Files)) 
+1. **Copy the dependencies** to your tomcat's **shared libraries folder** (see Tomcat [documentation](http://tomcat.apache.org/tomcat-6.0-doc/appdev/deployment.html#Shared_Library_Files)) 
 2. Deploy the war files to the tomcat server (you may use `mvn deploy`)
 
 ## Building quickly (after the manual configuration step is done)
