@@ -1,8 +1,7 @@
 ## Matching Service
 
 ##### prerequesites
-[siren](http://siren.sindice.com/)  
-[triplestore(virtuoso)](http://virtuoso.openlinksw.com/) (for now there is no need for a triplestore, but we will use it later)  
+[siren](http://siren.sindice.com/)   
 [solr](http://lucene.apache.org/solr/) (we use solr coming with siren)  
 [ldspider](https://code.google.com/p/ldspider/) (for an easy start we build ldspider with all dependencies and all the other issues for you, take the one in the folder ldspider)  
 
