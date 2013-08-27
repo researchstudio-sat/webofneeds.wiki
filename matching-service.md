@@ -1,15 +1,12 @@
 ## Matching Service
 
-##### prerequesites
-[siren](http://siren.sindice.com/)   
-[solr](http://lucene.apache.org/solr/) (we use solr coming with siren)  
-[ldspider](https://code.google.com/p/ldspider/) (for an easy start we build ldspider with all dependencies and all the other issues for you, take the one in the folder ldspider)  
+##### Components
+[siren](http://siren.sindice.com/) which is based on [solr](http://lucene.apache.org/solr/) 
+[ldspider](https://code.google.com/p/ldspider/) 
 
-#### lets go
+#### Installing SIREn
 
-Let's start with SIREn. SIREn was developed in order to improve pushing Linked Data into
-Solr. For detailed information about SIREn please  
-have a look at: http://siren.sindice.com/  
+SIREn was developed to allow for using Solr's indexing capabilities for RDF content. For detailed information about SIREn please have a look at: http://siren.sindice.com/  
 
 We've prepared a siren/solr application that contains our specific configuration. It can be found in the project folder under webofneeds/won-matcher-solr. 
 
@@ -23,14 +20,19 @@ Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following 
  </Context>
 
 
-	
-And last, we run ldspider.  
-The idea is that ldspider crawls and crawls the won-nodes and feeds siren/solr with  
-the Information found on these servers. Siren matches the needs and sends 'hint' messages to the won nodes.
+#### Running ldspider	
+LDspider is a linked data crawler. It is used in our system to crawl the won-nodes and to feed siren/solr with the information found on these servers. Siren matches the needs and sends 'hint' messages to the won nodes.
 
-The project folder `webofneeds/ldspider-scripts` contains a list of shellscripts you can use to run ldspider.
+We had to adapt ldspider for our needs. Clone our fork: 
+`git clone git@github.com:researchstudio-sat/ldspider4won.git`
+and build the project using ant
+`ant dist`
+this will create an `ldspider-trunk.jar` file in the `dist` folder.
 
+Back in the webofneeds project, the project folder `webofneeds/ldspider-scripts` contains a list of shellscripts you can use to run ldspider.
 
+Copy the ldspider-trunk.jar file and the ldspider-scripts folders' contents together and run 
+`./loop-ldspider.sh` after putting your won node's URI (<server:port>/won/ld/resource/need) into the seed.txt file.
 
 For more information on how to use ldspider on the command line, see:
 https://code.google.com/p/ldspider/wiki/GettingStartedCommandLine
