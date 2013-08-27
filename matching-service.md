@@ -10,65 +10,28 @@
 Let's start with SIREn. SIREn was developed in order to improve pushing Linked Data into
 Solr. For detailed information about SIREn please  
 have a look at: http://siren.sindice.com/  
-First and foremost you have to clone SIREn from github:  
 
-	git clone git://github.com/rdelbru/SIREn.git
+We've prepared a siren/solr application that contains our specific configuration. It can be found in the project folder under webofneeds/won-matcher-solr. 
 
-With this, you have the master branch. As however the current up-to-date  
-branch is wip-0.2.3, there is a fixed dependency that  
-has not been merged in the master branch yet.  
+In that folder, type `mvn install`
 
-	git fetch origin
-	git checkout wip-0.2.3
+This builds our code and assembles the web application. It's not a good idea to pack it as a war file and deploy it in tomcat becaus it also contains a 'data' folder which holds the index and which would be deleted upon re-deploying. Rather, tomcat should be configured to load a servlet context from the folder that is created by maven (or rather, a copy of it in a suitable place).
 
-Now go to folder SIREn/siren-solr/
+Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following content:
+ <Context docBase="/your/path/to/siren/apache-solr-3.5.0.war" debug="0" crossContext="true" >
+    <Environment name="solr/home" type="java.lang.String" value="/your/path/to/siren/solr" override="true" />
+ </Context>
 
-	cd SIREn/siren-solr
-	
-And add a new directory called webofneeds:
 
-	mkdir webofneeds
-
-If you've done this correctly, you will see the following path:
-
-	SIREn/siren-solr/webofneeds
-	
-Now we quickly switch to our recently built  
-webofneeds-repository:
-
-	cd webofneeds/webofneeds/won-matcher-solr
-	
-and build a jar-file:
-
-	mvn assembly:assembly -DdescriptorId=jar-with-dependencies
-
-We copy it from directory /target to the above-created directory:  
-
-	cp target/solr-jar-with-dependencies.jar SIREn/siren-solr/webofneeds/
-	
-We have to make a configuration entry in siren/solr:
-
-	cd SIREn/siren-solr/example/solr/conf
-	
-there we edit the file:
-	
-	solrconfig.xml
-	
-and add the following code-snippet in the space of <config> ... </config> tags:
-
-	<requestHandler name="mlt" class="solr.MoreLikeThisHandler" />
-	<lib dir="../../webofneeds" regex=".*\.jar" />
-	<updateHandler class="solr.DirectUpdateHandler2">
-		<listener event="postCommit" class="won.matcher.solr.UpdateListener" />
-	</updateHandler>
 	
 And last, we run ldspider.  
 The idea is that ldspider crawls and crawls the won-nodes and feeds siren/solr with  
-the Information found on these servers.  
-On commandline type:
+the Information found on these servers. Siren matches the needs and sends 'hint' messages to the won nodes.
 
-	java -jar ldspider-trunk.jar -c 10 -s seed.txt -osi http://localhost:8080/siren -f http://www.w3.org/2000/01/rdf-schema#member -f http://www.webofneeds.org/model/belongsToNeed -f http://www.webofneeds.org/model/remoteConnection -f http://www.webofneeds.org/model/remoteNeed -f http://www.webofneeds.org/model/hasConnections
+The project folder `webofneeds/ldspider-scripts` contains a list of shellscripts you can use to run ldspider.
 
-For a further list of options go to:
+
+
+For more information on how to use ldspider on the command line, see:
 https://code.google.com/p/ldspider/wiki/GettingStartedCommandLine
 	
