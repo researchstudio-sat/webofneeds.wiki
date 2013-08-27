@@ -1,6 +1,6 @@
 ##### Components
-[siren](http://siren.sindice.com/) which is based on [solr](http://lucene.apache.org/solr/) 
-[ldspider](https://code.google.com/p/ldspider/) 
+* [siren](http://siren.sindice.com/) which is based on [solr](http://lucene.apache.org/solr/) 
+* [ldspider](https://code.google.com/p/ldspider/), or rather, [our fork](https://github.com/researchstudio-sat/ldspider4won)
 
 #### Installing SIREn
 
