@@ -1,5 +1,3 @@
-## Matching Service
-
 ##### Components
 [siren](http://siren.sindice.com/) which is based on [solr](http://lucene.apache.org/solr/) 
 [ldspider](https://code.google.com/p/ldspider/) 
