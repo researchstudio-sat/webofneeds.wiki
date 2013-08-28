@@ -15,9 +15,7 @@ This builds our code and assembles the web application. It's not a good idea to 
 Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following content:
 `
 <Context docBase="/your/path/to/siren/apache-solr-3.5.0.war" debug="0" crossContext="true" >
-
    <Environment name="solr/home" type="java.lang.String" value="/your/path/to/siren/solr" override="true" />
-
 </Context>
 `
 
