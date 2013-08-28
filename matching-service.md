@@ -14,7 +14,9 @@ This builds our code and assembles the web application. It's not a good idea to 
 
 Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following content:
 `<Context docBase="/your/path/to/siren/apache-solr-3.5.0.war" debug="0" crossContext="true" >`
+
 `   <Environment name="solr/home" type="java.lang.String" value="/your/path/to/siren/solr" override="true" />`
+
 `</Context>`
 
 
@@ -32,6 +34,8 @@ Back in the webofneeds project, the project folder `webofneeds/ldspider-scripts`
 
 Copy the ldspider-trunk.jar file and the ldspider-scripts folders' contents together and run 
 `./loop-ldspider.sh` after putting your won node's URI (<server:port>/won/ld/resource/need) into the seed.txt file.
+
+Ldspider honors the 'Expires' HTTP header and keeps track of the expiry dates of URIs it has already downloaded. With the ldspider-*.sh scripts, these data are stored in a 'data' folder in the execution directory of ldspider. To re-download everything, just delete the 'data' folder.
 
 For more information on how to use ldspider on the command line, see:
 https://code.google.com/p/ldspider/wiki/GettingStartedCommandLine
