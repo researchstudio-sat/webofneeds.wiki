@@ -16,7 +16,8 @@ If you've provided all the necessary configuration (see [below](Building-With-Ma
 ## Building quickly (includes a manual configuration step)
 As we said above, the war files you get with `mvn install` are huge and the build takes long because of a large number of dependencies that have to be copied to the `lib` folder each time. Here's the fix:
 * go to the toplevel `webofneeds` folder and do
-`mvn clean install -Pcopy-project-dependencies,skip-dependencies,default`
+`mvn clean install -Pcopy-project-dependencies,skip-dependencies,localhost`
+Note that you're building for the 'localhost' settings here. Replace with the profile name of your choice.
 
 
 1. All the **dependencies are copied** to `target/copiedDependencies`
