@@ -15,15 +15,11 @@ If you've provided all the necessary configuration (see [below](Building-With-Ma
 
 ## Building quickly (includes a manual configuration step)
 As we said above, the war files you get with `mvn install` are huge and the build takes long because of a large number of dependencies that have to be copied to the `lib` folder each time. Here's the fix:
-* go to `won-owner-webapp` and do
-`mvn clean install -Pcopy-module-dependencies -Pskip-dependencies`
-* then to `won-node-webapp` and do
-`mvn clean install -Pcopy-module-dependencies -Pskip-dependencies`
-* then to `won-matcher-webapp` and do
-`mvn clean install -Pcopy-module-dependencies -Pskip-dependencies`
+* go to the toplevel `webofneeds` folder and do
+`mvn clean install -Pcopy-project-dependencies -Pskip-dependencies`
 
 
-1. All the **dependencies are copied** to `<module-dir>/target/copiedDependencies`
+1. All the **dependencies are copied** to `target/copiedDependencies`
 2. The war files are built **without the dependencies** (except for those from within the project)
 
 Now you have to do this:
