@@ -33,7 +33,7 @@ Now you have to do this:
 
 `mvn clean install -Pskip-dependencies` or
 
-`mvn clean install deploy -Pskip-dependencies,<serverprofile>` if you want to deploy in one go. Note the section about the server profile [below](Building-With-Maven#server).
+`mvn clean install deploy -Pskip-dependencies,skip-tests,<serverprofile>` if you want to deploy in one go. Note the section about the server profile [below](Building-With-Maven#server).
 
 # More details
 ## Maven profiles overview
@@ -76,4 +76,4 @@ to a location on the machine you wish to deploy to. In the files node.properties
 
 Third, you will need to set up a tomcat user and give him `manager-script` permission. For details please check the Tomcat 7 documentation and [cargo Tomcat 7 documentation](http://cargo.codehaus.org/Tomcat+7.x)
 
-Now you can deploy your webapps with just one command: `mvn clean deploy -P skip-dependencies,server.serverName`
+Now you can deploy your webapps with just one command: `mvn clean deploy -P skip-dependencies,skip-tests,server.serverName`
