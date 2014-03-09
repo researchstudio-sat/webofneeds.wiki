@@ -9,9 +9,10 @@ This will build the whole project and package the webapps.
 WARNING: the artifacts (war files) will be **huge** and take a **long time** to build. See [below](Building-with-Maven#building-quickly-includes-a-manual-configuration-step) for a fix.
 
 ## Deploying to tomcat etc
-If you've provided all the necessary configuration (see [below](Building-With-Maven#server)), you can deploy the artifacts with the command
+If you've provided all the necessary configuration (see [below](Building-With-Maven#server)), you can deploy the artifacts to your tomcat server with the command
 
 `mvn deploy`
+(yes, we know that's not the maven way to do it, but it's simple this way.)
 
 ## Building quickly (includes a manual configuration step)
 As we said above, the war files you get with `mvn install` are huge and the build takes long because of a large number of dependencies that have to be copied to the `lib` folder each time. Here's the fix:
