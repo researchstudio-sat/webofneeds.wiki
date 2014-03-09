@@ -61,8 +61,6 @@ The `won-owner-webapp` and `won-node-webapp` have plugin configurations that all
     	<id>server.{name}</id>
     	<properties>
     		<server.id>{serverHostName}</server.id>
-    		<won.node.properties.dir>{path-to-deployment-profiles-dir}/resources.${server.id}/node</won.node.properties.dir>
-    		<won.owner.properties.dir>{path-to-deployment-profiles-dir}/resources.${server.id}/owner</won.owner.properties.dir>
     		<tomcat.url>http://${server.id}:8080/manager/text</tomcat.url>
     		<tomcat.user>{tomcat-user}</tomcat.user>
     		<tomcat.password>{tomcat-password}</tomcat.password>
@@ -71,11 +69,9 @@ The `won-owner-webapp` and `won-node-webapp` have plugin configurations that all
     ...
     </profiles>
 
-Second, you will need to copy the `.properties` files found at 
-[/won-node-webapp/src/main/resources] (https://github.com/researchstudio-sat/webofneeds/tree/master/webofneeds/won-node-webapp/src/main/resources) 
-and 
-[/won-owner-webapp/src/main/resources] (https://github.com/researchstudio-sat/webofneeds/tree/master/webofneeds/won-owner-webapp/src/main/resources) 
-to corresponding directories in the `{path-to-deployment-profiles-dir}` directory and adapt them to your server. This mainly comes down to changing the server host name unless you wish to configure database and other properties.
+Second, you will need to copy the configuration files found at 
+[/webofneeds/conf] (https://github.com/researchstudio-sat/webofneeds/tree/master/webofneeds/conf) 
+to a location on the machine you wish to deploy to. In the files node.properties and owner.properties you will have to replace ´localhost´ with your server's dns name. 
 
 Third, you will need to set up a tomcat user and give him `manager-script` permission. For details please check the Tomcat 7 documentation and [cargo Tomcat 7 documentation](http://cargo.codehaus.org/Tomcat+7.x)
 
