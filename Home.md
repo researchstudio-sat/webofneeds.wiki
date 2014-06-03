@@ -7,6 +7,5 @@
 If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting).
 
 ### Development Guidelines
-* [Logging](wiki/Logging)
 * [Building with maven](wiki/Building-with-Maven)
-
+* [Logging](wiki/Logging)
