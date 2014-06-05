@@ -11,15 +11,21 @@ SIREn was developed to allow for using Solr's indexing capabilities for RDF cont
 
 We've prepared a siren/solr application that contains our specific configuration. It can be found in the project folder under webofneeds/won-matcher-solr. 
 
-In that folder, type `mvn install`
+1) In that folder, type `mvn install -Pcopy-module-dependencies`
 
-This builds our code and assembles the web application. It's not a good idea to pack it as a war file and deploy it in tomcat becaus it also contains a 'data' folder which holds the index and which would be deleted upon re-deploying. Rather, tomcat should be configured to load a servlet context from the folder that is created by maven (or rather, a copy of it in a suitable place).
+This builds our code and assembles the web application. 
 
-Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following content:
+2) Copy the module dependency jar files from folder `webofneeds/won-matcher-solr/target/copiedDependencies` to the shared libs folder of your tomcat server. You can specify that folder in `[Catalina-conf]/catalina.properties` under the property `shared.loader` (create a folder if you don't have it yet).
+
+It's not a good idea to pack it as a war file and deploy it in tomcat becaus it also contains a 'data' folder which holds the index and which would be deleted upon re-deploying. Rather, tomcat should be configured to load a servlet context from the folder that is created by maven (or rather, a copy of it in a suitable place).
+
+3) Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following content:
 
     <Context docBase="{webofneeds-project-folder}/webofneeds/won-matcher-solr/target/won-matcher-solr-0.1-SNAPSHOT/siren/apache-solr-3.5.0.war" debug="0" crossContext="true" >
         <Environment name="solr/home" type="java.lang.String" value="{webofneeds-project-folder}/webofneeds/won-matcher-solr/target/won-matcher-solr-0.1-SNAPSHOT/siren/solr" override="true" />
     </Context>
+
+4) Start your tomcat server
 
 
 #### Running ldspider	
