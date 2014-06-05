@@ -9,7 +9,7 @@ SIREn was developed to allow for using Solr's indexing capabilities for RDF cont
 * http://rdelbru.github.io/SIREn/ 
 * https://github.com/rdelbru/SIREn/wiki/Solr-Getting-Started-and-Example
 
-We've prepared a siren/solr application that contains our specific configuration. It can be found in the project folder under webofneeds/won-matcher-solr. 
+We've prepared a siren/solr application that contains our specific configuration. It can be found in the project folder under `webofneeds/won-matcher-solr`. 
 
 1) In that folder, type `mvn install -Pcopy-module-dependencies`
 
