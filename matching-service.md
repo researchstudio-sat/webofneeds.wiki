@@ -25,7 +25,9 @@ It's not a good idea to pack it as a war file and deploy it in tomcat becaus it 
         <Environment name="solr/home" type="java.lang.String" value="{webofneeds-project-folder}/webofneeds/won-matcher-solr/target/won-matcher-solr-0.1-SNAPSHOT/siren/solr" override="true" />
     </Context>
 
-4) Start your tomcat server
+4) Make sure you set the [WON_CONFIG_DIR](https://github.com/researchstudio-sat/webofneeds/blob/devel-interim/webofneeds/conf/README.txt) variable.
+
+5) Start your tomcat server
 
 
 
