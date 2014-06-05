@@ -16,12 +16,10 @@ In that folder, type `mvn install`
 This builds our code and assembles the web application. It's not a good idea to pack it as a war file and deploy it in tomcat becaus it also contains a 'data' folder which holds the index and which would be deleted upon re-deploying. Rather, tomcat should be configured to load a servlet context from the folder that is created by maven (or rather, a copy of it in a suitable place).
 
 Create a file `[Catalina-conf]/Catalina/localhost/siren.xml` with the following content:
-`<Context docBase="/your/path/to/siren/apache-solr-3.5.0.war" debug="0" crossContext="true" >`
 
-`   <Environment name="solr/home" type="java.lang.String" value="/your/path/to/siren/solr" override="true" />`
-
-`</Context>`
-
+    <Context docBase="{webofneeds-project-folder}/webofneeds/won-matcher-solr/target/won-matcher-solr-0.1-SNAPSHOT/siren/apache-solr-3.5.0.war" debug="0" crossContext="true" >
+        <Environment name="solr/home" type="java.lang.String" value="{webofneeds-project-folder}/webofneeds/won-matcher-solr/target/won-matcher-solr-0.1-SNAPSHOT/siren/solr" override="true" />
+    </Context>
 
 
 #### Running ldspider	
