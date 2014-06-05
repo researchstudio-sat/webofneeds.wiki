@@ -4,7 +4,10 @@
 
 #### Installing SIREn
 
-SIREn was developed to allow for using Solr's indexing capabilities for RDF content. For detailed information about SIREn please have a look at: http://siren.sindice.com/  
+SIREn was developed to allow for using Solr's indexing capabilities for RDF content. For detailed information about SIREn please have a look at: 
+
+* http://siren.sindice.com/  
+* https://github.com/rdelbru/SIREn/wiki/Solr-Getting-Started-and-Example
 
 We've prepared a siren/solr application that contains our specific configuration. It can be found in the project folder under webofneeds/won-matcher-solr. 
 
