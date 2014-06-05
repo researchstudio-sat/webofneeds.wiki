@@ -28,6 +28,7 @@ It's not a good idea to pack it as a war file and deploy it in tomcat becaus it 
 4) Start your tomcat server
 
 
+
 #### Running ldspider	
 LDspider is a linked data crawler. It is used in our system to crawl the won-nodes and to feed siren/solr with the information found on these servers. Siren matches the needs and sends 'hint' messages to the won nodes.
 
