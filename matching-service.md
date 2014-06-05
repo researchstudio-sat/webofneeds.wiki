@@ -36,7 +36,7 @@ this will create an `ldspider-trunk.jar` file in the `dist` folder.
 Back in the webofneeds project, the project folder `webofneeds/ldspider-scripts` contains a list of shellscripts you can use to run ldspider.
 
 Copy the ldspider-trunk.jar file and the ldspider-scripts folders' contents together and run 
-`./loop-ldspider.sh` after putting your won node's URI (<server:port>/won/ld/resource/need) into the seed.txt file.
+`./loop-ldspider.sh` after putting your won node's URI (<server:port>/won/resource/need) into the seed.txt file.
 
 Ldspider honors the 'Expires' HTTP header and keeps track of the expiry dates of URIs it has already downloaded. With the ldspider-*.sh scripts, these data are stored in a 'data' folder in the execution directory of ldspider. To re-download everything, just delete the 'data' folder.
 
