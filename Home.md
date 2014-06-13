@@ -8,6 +8,7 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 
 ### Setting up Frontend Development Environment for Windows (AngularJS)
 For AngularJS development we need to install Bower.(http://bower.io/)
+
 Bower is a package manager for the web.
 Before installing Bower, we have to make sure that we have NodeJS and Git installed.
 1. Goto http://nodejs.org/download/ and download the NodeJS version you need.
