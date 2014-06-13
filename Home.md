@@ -6,6 +6,8 @@
 
 If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting).
 
+### Setting up Frontend Development Environment
+
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
 * [Logging](wiki/Logging)
