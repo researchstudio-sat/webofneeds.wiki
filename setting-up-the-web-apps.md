@@ -6,7 +6,7 @@ The WON owner webapp is the user-oriented web application that allows users to m
 
 	jdk 1.6 or later
 	tomcat 6 or later
-	maven 3
+	maven 3.0
 	postgresql 9
 	git 
 
