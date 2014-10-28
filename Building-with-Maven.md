@@ -79,3 +79,15 @@ to a location on the machine you wish to deploy to. In the files node.properties
 Third, you will need to set up a tomcat user and give him `manager-script` permission. For details please check the Tomcat 7 documentation and [cargo Tomcat 7 documentation](http://cargo.codehaus.org/Tomcat+7.x)
 
 Now you can deploy your webapps with just one command: `mvn clean deploy -P skip-dependencies,skip-tests,server.serverName`
+
+### Speeding up server startup
+At startup, the jasper compiler seems to scan all jar files that are not explicitly excluded for tag library descriptors. We don't really need this, as we don't use JSPs. Therefore, all our common libs should be excluded from scanning. A list of these files can be found in 
+```
+/toolconfig/tomcat/tomcat-jasper-scan-exclude-jars.txt
+```
+Find the `catalina.properties` file for your deployment and add the list to the values for config property
+
+`tomcat.util.scan.DefaultJarScanner.jarsToSkip` 
+and
+`org.apache.catalina.startup.TldConfig.jarsToSkip`
+
