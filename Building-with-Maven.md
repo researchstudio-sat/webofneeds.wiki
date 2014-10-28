@@ -16,6 +16,8 @@ If you've provided all the necessary configuration (see [below](Building-With-Ma
 `mvn deploy`
 (yes, we know that's not the maven way to do it, but it's simple this way.)
 
+Note: if you're using the ubuntu/debian tomcat7 package: you will have to add `tomcat-websocket.jar` and `websocket-api.jar` to the tomcat `lib` directory manually.
+
 ## Building quickly (includes a manual configuration step)
 As we said above, the war files you get with `mvn install` are huge and the build takes long because of a large number of dependencies that have to be copied to the `lib` folder each time. Here's the fix:
 * go to the toplevel `webofneeds` folder and do
