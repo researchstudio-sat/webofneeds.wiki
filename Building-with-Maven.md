@@ -15,6 +15,7 @@ If you've provided all the necessary configuration (see [below](Building-With-Ma
 
 `mvn deploy`
 (yes, we know that's not the maven way to do it, but it's simple this way.)
+(update 2014-12-17 - this doesn't work since 1.0 release. you should use cargo plugin(cargo:redeploy )
 
 Note: if you're using the ubuntu/debian tomcat7 package: you will have to add `tomcat-websocket.jar` and `websocket-api.jar` to the tomcat `lib` directory manually.
 
