@@ -75,9 +75,9 @@ The `won-owner-webapp` and `won-node-webapp` have plugin configurations that all
     ...
     </profiles>
 
-Second, you will need to copy the configuration files found at 
+Second, you will need to copy the contents of  
 [/webofneeds/conf] (https://github.com/researchstudio-sat/webofneeds/tree/master/webofneeds/conf) 
-to a location on the machine you wish to deploy to. In the files node.properties and owner.properties you will have to replace ´localhost´ with your server's dns name. 
+to some location on the target host. In the files node.properties and owner.properties you will have to replace ´localhost´ with your server's dns name. For installing the system on a developer machine for testing purposes, just copy the contents of `/webofneeds/conf` to `/webofneeds/conf.local` - that folder is marked in the `.gitignore` file and will not be added to git.
 
 Third, you will need to set up a tomcat user and give him `manager-script` permission. For details please check the Tomcat 7 documentation and [cargo Tomcat 7 documentation](http://cargo.codehaus.org/Tomcat+7.x)
 
