@@ -57,17 +57,17 @@ are configured to deploy to suitable containers in with the cargo maven plugin: 
 
 ## Server
 
-The `won-owner-webapp` and `won-node-webapp` have plugin configurations that allow you to deploy your app to a Tomcat 7 container using [maven cargo] (http://cargo.codehaus.org/Maven2+plugin). First, you will have to configure a profile (in the main `.pom` file or your settings file located at `{HOME-DIR}/.m2/settings.xml`) that will look like this (replace values in {} according to your tomcat configuration):
+The `won-owner-webapp` and `won-node-webapp` have plugin configurations that allow you to deploy your app to a Tomcat 7 container using [maven cargo] (http://cargo.codehaus.org/Maven2+plugin). First, you will have to configure a profile (in the main `.pom` file or your settings file located at `{HOME-DIR}/.m2/settings.xml`) that will look like this (replace values in [] according to your tomcat configuration):
 
     <profiles>
     ...
     <profile>
-    	<id>server.{name}</id>
+    	<id>server.[name]</id>
     	<properties>
-    		<server.id>{serverHostName}</server.id>
+    		<server.id>[serverHostName]</server.id>
     		<tomcat.url>http://${server.id}:8080/manager/text</tomcat.url>
-    		<tomcat.user>{tomcat-user}</tomcat.user>
-    		<tomcat.password>{tomcat-password}</tomcat.password>
+    		<tomcat.user>[tomcat-user]</tomcat.user>
+    		<tomcat.password>[tomcat-password]</tomcat.password>
     	</properties>
     </profile>
     ...
