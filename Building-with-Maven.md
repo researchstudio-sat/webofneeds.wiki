@@ -13,9 +13,7 @@ HINT: there may be problems with some maven versions, maven 3.0.5 is working for
 ## Deploying to tomcat etc
 If you've provided all the necessary configuration (see [below](Building-With-Maven#server)), you can deploy the artifacts to your tomcat server with the command
 
-`mvn deploy`
-(yes, we know that's not the maven way to do it, but it's simple this way.)
-(update 2014-12-17 - this doesn't work since 1.0 release. you should use cargo plugin(cargo:redeploy )
+`mvn cargo:redeploy  -P <serverprofile>`
 
 Note: if you're using the ubuntu/debian tomcat7 package: you will have to add `tomcat-websocket.jar` and `websocket-api.jar` to the tomcat `lib` directory manually.
 
@@ -32,13 +30,13 @@ Note that you're building for the 'localhost' settings here. Replace with the pr
 Now you have to do this:
 
 1. **Copy the dependencies** to your tomcat's **shared libraries folder** (see Tomcat [documentation](http://tomcat.apache.org/tomcat-6.0-doc/appdev/deployment.html#Shared_Library_Files)) 
-2. Deploy the war files to the tomcat server (you may use `mvn deploy`)
+2. Deploy the war files to the tomcat server (you may use `mvn cargo:redeploy -P <serverprofile>`)
 
 ## Building quickly (after the manual configuration step is done)
 
 `mvn clean install -Pskip-dependencies` or
 
-`mvn clean install deploy -Pskip-dependencies,skip-tests,<serverprofile>` if you want to deploy in one go. Note the section about the server profile [below](Building-With-Maven#server).
+`mvn clean install cargo:redeploy -Pskip-dependencies,skip-tests,<serverprofile>` if you want to deploy in one go. Note the section about the server profile [below](Building-With-Maven#server).
 
 # More details
 ## Maven profiles overview
@@ -55,7 +53,7 @@ The modules
 * `won-owner-webapp`
 * `won-node-webapp`
 * `won-matcher-solr`
-are configured to deploy to suitable containers in lifecycle phase `deploy`.
+are configured to deploy to suitable containers in with the cargo maven plugin: `mvn cargo:redeploy -P <serverprofile>`.
 
 ## Server
 
@@ -81,7 +79,7 @@ to some location on the target host. In the files node.properties and owner.prop
 
 Third, you will need to set up a tomcat user and give him `manager-script` permission. For details please check the Tomcat 7 documentation and [cargo Tomcat 7 documentation](http://cargo.codehaus.org/Tomcat+7.x)
 
-Now you can deploy your webapps with just one command: `mvn clean deploy -P skip-dependencies,skip-tests,server.serverName`
+Now you can deploy your webapps with just one command: `mvn clean install cargo:redeploy -P skip-dependencies,skip-tests,<serverprofile>`
 
 ### Speeding up server startup
 At startup, the jasper compiler seems to scan all jar files that are not explicitly excluded for tag library descriptors. We don't really need this, as we don't use JSPs. Therefore, all our common libs should be excluded from scanning. A list of these files can be found in 
