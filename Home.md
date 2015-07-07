@@ -15,12 +15,12 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 5. the maven install task will download and install bower and jspm for you that in turn will be used to install the owner-apps dependencies. However maven isn't yet configured to run `jspm intstall` as there's no easy integration via maven-frontend as with npm. For the moment you can run it manually via `$~/webofneeds/webofneeds/won-owner-webapp/src/main/webapp> ./node_modules/jspm/jspm.js install`
 
 
-<!--
+
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
 * [Logging](wiki/Logging)
 
-# Building with IntelliJ
+### Building with IntelliJ
 
 1. Conf-Folder
     1. Copy the `conf` folder to `conf.local`
