@@ -20,6 +20,7 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 * [Building with maven](wiki/Building-with-Maven)
 * [Logging](wiki/Logging)
 
+<!--
 ### Building with IntelliJ
 
 1. Conf-Folder
