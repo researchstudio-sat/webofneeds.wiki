@@ -15,9 +15,10 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 5. the maven install task will download and install bower and jspm for you that in turn will be used to install the owner-apps dependencies. However maven isn't yet configured to run `jspm intstall` as there's no easy integration via maven-frontend as with npm. 
 
 Tip: if you get the error "err Registry bower not found", you need to execute the following two commands:
->npm install -g jspm-bower-endpoint
-
->jspm registry create bower jspm-bower-endpoint
+```
+npm install -g jspm-bower-endpoint
+jspm registry create bower jspm-bower-endpoint
+```
 
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
