@@ -12,9 +12,11 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 2. install NodeJS<br>
 3. make sure that NodeJS is correctly installed by opening a Windows Command Console and typing `node -v` then enter. If it didn't work, check whether or not your node-directory are in your system-path-variable<br>
 4. Windows users need to install msygit(https://code.google.com/p/msysgit/) with the right option. see the bower installation instruction for the right option.<br>
-5. the maven install task will download and install bower and jspm for you that in turn will be used to install the owner-apps dependencies. However maven isn't yet configured to run `jspm intstall` as there's no easy integration via maven-frontend as with npm. For the moment you can run it manually via `$~/webofneeds/webofneeds/won-owner-webapp/src/main/webapp> ./node_modules/jspm/jspm.js install`
+5. the maven install task will download and install bower and jspm for you that in turn will be used to install the owner-apps dependencies. However maven isn't yet configured to run `jspm intstall` as there's no easy integration via maven-frontend as with npm. 
 
-
+Tip: if you get the error "err Registry bower not found", you need to execute the following two commands:
+>npm install -g jspm-bower-endpoint
+>jspm registry create bower jspm-bower-endpoint
 
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
