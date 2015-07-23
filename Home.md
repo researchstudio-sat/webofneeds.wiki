@@ -16,6 +16,7 @@ If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting
 
 Tip: if you get the error "err Registry bower not found", you need to execute the following two commands:
 >npm install -g jspm-bower-endpoint
+
 >jspm registry create bower jspm-bower-endpoint
 
 ### Development Guidelines
