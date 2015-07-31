@@ -20,6 +20,9 @@ npm install -g jspm-bower-endpoint
 jspm registry create bower jspm-bower-endpoint
 ```
 
+Tip: if the owner webapp is missing a lot of js files (look into the browser's js console and network tools), jspm didn't download the js dependencies.
+Go to `webofneeds/webofneeds/won-owner-webapp/src/main/webapp` and run `node_modules/jspm/jspm.js install`
+
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
 * [Logging](wiki/Logging)
