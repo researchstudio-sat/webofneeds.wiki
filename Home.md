@@ -24,17 +24,17 @@ Tip: if the owner webapp is missing a lot of js files (look into the browser's j
 Go to `webofneeds/webofneeds/won-owner-webapp/src/main/webapp` and run `node_modules/jspm/jspm.js install`
 
 ### Setting up Build Environment in Jenkins
-<br>
+
 Install the following programs:<br>
 1) jenkins (with plugins: git)<br>
 2) maven 3.3.3<br>
 3) jdk 8<br>
 4) git<br>
-<br>
+
 For frontend build install:<br>
 5) npm<br>
 6) nodejs<br>
-<br>
+
 Execute the following commands:<br>
 7) sudo npm install jspm -g<br>
 8) sudo npm install -g bower<br>
