@@ -8,7 +8,7 @@ This will build the whole project and package the webapps.
 
 WARNING: the artifacts (war files) will be **huge** and may take a **long time** to build, especially if your virus scanner is configured to perform an on-access scan each jar file :). See [below](Building-with-Maven#building-quickly-includes-a-manual-configuration-step) for a fix.
 
-HINT: there may be problems with some maven versions, maven 3.0.5 is working for us 
+HINT: there may be problems with some maven versions, choose the newest maven version. maven 3.3.3 is working for us 
 
 ## Deploying to tomcat etc
 If you've provided all the necessary configuration (see [below](Building-With-Maven#server)), you can deploy the artifacts to your tomcat server with the command
