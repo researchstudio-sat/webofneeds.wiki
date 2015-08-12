@@ -36,10 +36,10 @@ For frontend build install:<br>
 6) nodejs<br>
 
 Execute the following commands:<br>
-7) sudo npm install jspm -g<br>
-8) sudo npm install -g bower<br>
-9) sudo npm install -g jspm-bower-endpoint<br>
-10) run the following command as a prebuild jenkins step: jspm registry create bower jspm-bower-endpoint<br>
+7) `sudo npm install jspm -g`<br>
+8) `sudo npm install -g bower`<br>
+9) `sudo npm install -g jspm-bower-endpoint`<br>
+10) run the following command as a prebuild jenkins step: `jspm registry create bower jspm-bower-endpoint`<br>
 
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
