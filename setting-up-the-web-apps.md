@@ -10,15 +10,14 @@ The WON owner webapp is the user-oriented web application that allows users to m
 	postgresql 9
 	git 
 
-**Important note for Windows installation:** The path-lenght in windows has to be less than 255 characters. We highly recommend you to install the WoN in the root directory of your hard drive partition, otherwise path of node dependencies in the owner application will be longer than the allowed lenght and you will get errors that do not directly mention the reason.
-
-
 set JAVA_HOME and append <MAVEN-HOME>/bin to the PATH 
 
 installation steps:
 
 clone webofneeds:
 	git clone https://github.com/researchstudio-sat/webofneeds.git
+
+**Very Important note for Windows installation:** The path-length in windows has to be less than 255 characters. We highly recommend you to install the WoN in the root directory of your hard drive partition, otherwise the path of node.js dependencies in the owner application will be longer than the allowed length and you will get errors that do not directly mention the reason.
 
 Setup your [build environment](Building-with-maven).
 
