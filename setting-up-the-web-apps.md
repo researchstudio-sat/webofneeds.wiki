@@ -1,6 +1,6 @@
 The WON node webapp is the central application of the system that manages all the data. It is contained in the module webofneeds/won-node-webapp.
 
-The WON owner webapp is the user-oriented web application that allows users to manage their needs. It is contatined in the module webofneeds/won-owner-webapp. The owner application can connect to any node (WON node webapps) and create and manipulate needs there.
+The WON owner webapp is the user-oriented web application that allows users to manage their needs. It is contatined in the module webofneeds/won-owner-webapp. The owner application can connect to any node (WON node webapps) and create and manipulate needs there. For the [**owner-app-setup** see here](wiki/Setting-up-Frontend-Development-Environment)
 
 ##prerequesites for won-node and won-owner
 
