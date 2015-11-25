@@ -1,12 +1,12 @@
 **NOTE:** The following guide assumes you want to run all services on the same machine. If you deploy these on different machines, use the respective IPs and Paths as suited/desired.
 
 
-1. Copy the conf-folder: `cp -r conf conf.local`
-1. change all instances of `localhost` in the configurations to your computername/ip/domain
-1. change all instances of key-store (and the like) to point to `Path/To/Keystore/somefile` (e.g. in matcher-service.properties, node.properties and owner.properties) (I used `C:/WoN/Keystore/`)
-1. change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
-1. in owner.properties set `http.port` and `node.default.http.port` to `8443`
-1. copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to those values as well
+1. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
+1. Change all instances of `localhost` in the configurations to your computername/ip/domain
+1. Change all instances of key-store (and the like) to point to `Path/To/Keystore/somefile` (e.g. in matcher-service.properties, node.properties and owner.properties) (I used `C:/WoN/Keystore/`)
+1. Change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
+1. In owner.properties set `http.port` and `node.default.http.port` to `8443`
+1. Copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to those values as well
 ```xml
     <Connector
     clientAuth="wanted" port="8443" minSpareThreads="5" maxSpareThreads="75"
