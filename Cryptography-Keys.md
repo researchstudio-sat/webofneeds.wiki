@@ -2,7 +2,7 @@
 
 
 1. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
-1. Change all instances of `localhost` in the configurations to your computername/ip/domain
+1. Change all instances of `localhost` in the configurations to your your ip (or computer name or domain)
 1. Change all instances of key-store (and the like) to point to `Path/To/Keystore/somefile` (e.g. in matcher-service.properties, node.properties and owner.properties) (I used `C:/WoN/Keystore/`)
 1. Change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
 1. In owner.properties set `http.port` and `node.default.http.port` to `8443`
