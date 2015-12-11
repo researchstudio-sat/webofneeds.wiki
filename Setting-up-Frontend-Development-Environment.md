@@ -9,8 +9,8 @@
 
 Tip: if you get the error "err Registry bower not found", you need to execute the following two commands:
 ```
-npm install -g jspm-bower-endpoint
-jspm registry create bower jspm-bower-endpoint
+cd webofneeds/won-owner-webapp/src/main/webapp/
+./node_modules/.bin/jspm registry create bower jspm-bower-endpoint
 ```
 
 Tip: if the owner webapp is missing a lot of js files (look into the browser's js console and network tools), jspm didn't download the js dependencies.
