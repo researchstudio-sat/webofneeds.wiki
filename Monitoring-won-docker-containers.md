@@ -20,3 +20,26 @@ To view logs of the container, use docker logs command. E.g. to view the logs of
 `docker -H localhost:2375 logs wonnode_dev | less`
 
 Built by default webofneeds images have INFO level, but if your build images yourself you can specify other log level (point to another log file configuration) in your `Dockerfile` files.
+
+
+###Restart signle won container
+If a container (e.g. wonnode_int container) stopped (e.g. due to memory error, or you stopped it youself), you can run it again
+
+with the same as before parameters:
+
+`docker -H localhost:2375 restart wonnode_int`
+
+with different parameters:
+
+`docker -H localhost:2375 rm wonnode_int`
+
+`docker -H localhost:2375 run --name=wonnode_int -d [PARAMETERS]`
+
+Parameters used with won containers can be found in `webofneeds/webofneeds/won-docker/deploy*.sh`
+
+###Adjust memory for container
+We can adjust memory setting for Java and for docker container. Java memory can be provided when container is run via JMEM_OPTS variable.  Container memory is limited with -m option (important to limit otherwise docker will consume all the memory and hang the server). For example, on a small server wonnode can be run with the 2 following additional parameters:
+
+`-m 350m`
+
+`-e "JMEM_OPTS=-Xmx190m -XX:MaxMetaspaceSize=150m -XX:+HeapDumpOnOutOfMemoryError"`
