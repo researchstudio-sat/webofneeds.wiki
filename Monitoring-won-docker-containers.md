@@ -43,3 +43,7 @@ We can adjust memory setting for Java and for docker container. Java memory can 
 `-m 350m`
 
 `-e "JMEM_OPTS=-Xmx190m -XX:MaxMetaspaceSize=150m -XX:+HeapDumpOnOutOfMemoryError"`
+
+The +HeapDumpOnOutOfMemoryError takes care of creating a memory dump file when a memory error occurs which can be loaded into the Java VisualVM and analysed. The dump is stored inside the container - the logs show the exact path. To copy it from outside the container (e.g. from wonnode_int to /home/temp/ directory) do:
+
+`docker -H localhost:2375 cp wonnode_int:/usr/local/tomcat/temp/mem-err.hprof /home/temp`
