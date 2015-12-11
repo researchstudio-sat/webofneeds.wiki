@@ -1,0 +1,16 @@
+You can monitor wonnode, owner, matcher and some other web of needs docker containers using JavaVisualVM via JMX ports. See example of exposing JMX ports in webofneeds/webofneeds/won-docker/deploy_int_loadtest.sh.
+Monitor
+
+For example, wonnode can be run with the following additional parameters:
+-p 9010:9010 \
+-e JMX_OPTS=-Dcom.sun.management.jmxremote.port=9010 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.rmi.port=9010 -Djava.rmi.server.hostname=example.server.at"
+
+This makes it possible to run locally JavaVisualVM application (e.g. C:\Program Files\Java\jdk1.8.0_45\bin\jvisualvm.exe), add remote server via the application GUI (in the example it is example.server.at that would be added), specify JMX port (in the example it is 9010), and start monitoring memory consumption, threads, etc.
+If you install MBeans plugin for the JavaVisualVM, you can also monitor activemq broker messages flow.
+
+
+
+To view logs of the container, use docker logs command. E.g. to view the logs of the container with name wonnode_dev, do:
+docker -H localhost:2375 logs wonnode_int | less
+
+Built by default webofneeds images have INFO level, but if your build images yourself you can specify other log level (point to another log file configuration) in your Dockerfile files.
