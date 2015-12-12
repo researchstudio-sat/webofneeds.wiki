@@ -46,4 +46,4 @@ We can adjust memory setting for Java and for docker container. Java memory can 
 
 The +HeapDumpOnOutOfMemoryError takes care of creating a memory dump file when a memory error occurs which can be loaded into the Java VisualVM and analysed. The dump is stored inside the container - the logs show the exact path. To copy it from outside the container (e.g. from wonnode_int to /home/temp/ directory) do:
 
-`docker -H localhost:2375 cp wonnode_int:/usr/local/mem-err.hprof /home/temp`
+`docker -H localhost:2375 cp wonnode_int:/usr/local/tomcat/java_pid1.hprof temp/`
