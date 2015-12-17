@@ -1,3 +1,6 @@
+## maven dies saying 'github rate limit reached'
+Fix: follow these [instructions](http://stackoverflow.com/questions/30995040/jspm-saying-github-rate-limit-reached-how-to-fix), takes only a few minutes
+
 ## Out of memory error
 
 If you run your project and encounter a "Out of memory" error you should probably add this to your run configuration:
