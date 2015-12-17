@@ -1,5 +1,7 @@
 ## maven dies saying 'github rate limit reached'
-Fix: follow these [instructions](http://stackoverflow.com/questions/30995040/jspm-saying-github-rate-limit-reached-how-to-fix), takes only a few minutes
+* for building on the /command line/, follow these [instructions](http://stackoverflow.com/questions/30995040/jspm-saying-github-rate-limit-reached-how-to-fix)
+* for an /automated build/, like via jenkins, or inside an IDE, follow the [documentation of jspm-cli](https://github.com/jspm/jspm-cli/blob/master/docs/registries.md): set the environment variable `JSPM_GITHUB_AUTH_TOKEN` to `[github-username]:[github-personal-access-token]`.
+
 
 ## Out of memory error
 
