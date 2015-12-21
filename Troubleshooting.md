@@ -1,3 +1,16 @@
+## tomcat complains about missing keystore
+```
+SEVERE [main] org.apache.tomcat.util.net.jsse.JSSESocketFactory.getStore Failed to load keystore type JKS with path C:\Users\[username]/.keystore due to C:\Users\[username]\.keystore 
+ java.io.FileNotFoundException: C:\Users\[username]\.keystore 
+```
+Reason: we use tomcat APR. This means that in conf/server.xml, the following line must be present: 
+```
+<Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+```
+and the apache tomcat native libarary needs to be installed. On Windows, this means you find the file `tcnative-1.dll` in tomcats `lib` folder, 
+
+for more information, see http://tomcat.apache.org/native-doc/
+
 ## maven dies saying 'github rate limit reached'
 * for building on the *command line*, follow these [instructions](http://stackoverflow.com/questions/30995040/jspm-saying-github-rate-limit-reached-how-to-fix)
 * for an *automated build*, like via jenkins, or inside an IDE, follow the [documentation of jspm-cli](https://github.com/jspm/jspm-cli/blob/master/docs/registries.md): set the environment variable `JSPM_GITHUB_AUTH_TOKEN` to `[github-username]:[github-personal-access-token]`.
