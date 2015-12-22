@@ -1,6 +1,6 @@
 **NOTE:** The following guide assumes you want to run all services on the same machine. If you deploy these on different machines, use the respective IPs and Paths as suited/desired.
 
-
+1. We use the Apache Portable Runtime (APR) in the security modules of the Web of Needs. Normally, APR is included in the Tomcat by default. But it could happen that if you install the Tomcat by its Windows installer, it will not be installed with Tomcat. To be sure that you have APR, check your {TomcatPath}/bin. A DLL file called tcnative-1.dll MUST be there. If you do not have this DLL file you need to add the Tomcat Native Downloads to your {TomcatPath}/bin. Follow the instructions here: http://tomcat.apache.org/download-native.cgi (Simply download the zip file and then add the DLL to your {TomcatPath}/bin).
 1. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
 1. Change all instances of `localhost` in the configurations to your your ip (or computer name or domain)
 1. Change all instances of key-store (and the like) to point to `Path/To/Keystore/somefile` (e.g. in matcher-service.properties, node.properties and owner.properties) (I used `C:/WoN/Keystore/`)
@@ -28,7 +28,6 @@ openssl pkcs12 -export -out sometmpfile_deletme -passout pass:changeit -inkey t-
 rm sometmpfile_deletme
 ```
 1. The other keys will be generated automatically when the app is run. Depending on your java-setup it might not be able to generate keys of a relevant length, download and install the [Java Cryptography Extension](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html). There's a readme in the zip detailing it's setup. At the time of this writing, this consists of copying the two jars into `$JAVA_HOME/(jre/)lib/security`. If you don't do this or the jars are in the wrong folder, you'll get an exception like `java.security.InvalidKeyException: Illegal key size` when trying to run the app.
-1. We use the Apache Portable Runtime (APR) in the security modules of the Web of Needs. Normally, APR is included in the Tomcat by default. But it could happen that if you install the Tomcat by its Windows installer, it will not be installed with Tomcat. To be sure that you have APR, check your {TomcatPath}/bin. A DLL file called tcnative-1.dll MUST be there. If you do not have this DLL file you need to add the Tomcat Native Downloads to your {TomcatPath}/bin. Follow the instructions here: http://tomcat.apache.org/download-native.cgi (Simply download the zip file and then add the DLL to your {TomcatPath}/bin).
 
 **NOTE:** If you're upgrading a previous setup: During the steps layed out above, I've also updated to Tomcat 8 and I haven't verified that the app also runs on Tomcat 7.
 
