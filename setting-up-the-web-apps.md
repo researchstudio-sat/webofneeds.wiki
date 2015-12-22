@@ -24,4 +24,5 @@ Setup your [build environment](Building-with-maven).
 ## Quick test on local machine
 For a quick test, build with `maven install -Pskip-tests` and deploy the webofneeds/won-node-webapp/target/won.war and webofneeds/won-owner-webapp/target/owner.war to your local tomacat instance. Set its [WON_CONFIG_DIR](https://github.com/researchstudio-sat/webofneeds/blob/devel-interim/webofneeds/conf/README.txt) variable to `<WON-CHECKOUT-DIR>/webofneeds/conf`, restart your tomcat and point your browser to http://localhost:8080/owner.
 
+Note: Do not set the field "HTTP port" in the "Run/Debug Configurations" of IntelliJ.
 
