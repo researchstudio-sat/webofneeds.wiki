@@ -1,5 +1,3 @@
-**Welcome to the webofneeds wiki!**
-
 ### Installation
 
 1. [Building with Maven](wiki/Building-with-Maven)
