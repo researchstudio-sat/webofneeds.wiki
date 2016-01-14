@@ -15,6 +15,18 @@ for more information, see http://tomcat.apache.org/native-doc/
 * for building on the *command line*, follow these [instructions](http://stackoverflow.com/questions/30995040/jspm-saying-github-rate-limit-reached-how-to-fix)
 * for an *automated build*, like via jenkins, or inside an IDE, follow the [documentation of jspm-cli](https://github.com/jspm/jspm-cli/blob/master/docs/registries.md): set the environment variable `JSPM_GITHUB_AUTH_TOKEN` to `[github-username]:[github-personal-access-token]`.
 
+**note:** we had the following error when using the above approach with TOKEN ([github-personal-access-token]) as credentials:
+```
+[ERROR] err  URIError: URI malformed
+[ERROR]          at decodeURIComponent (native)
+[ERROR]          at decodeCredentials 
+...
+[ERROR]          at node.js:814:3
+[ERROR] 
+[ERROR] err  Unable to load registry github
+```
+Using SSH KEY as credentials instead of TOKEN fixed that. On how to use ssh key for your github account see e.g. https://help.github.com/categories/ssh/
+
 
 ## Out of memory error
 
