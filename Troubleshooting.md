@@ -25,7 +25,7 @@ for more information, see http://tomcat.apache.org/native-doc/
 [ERROR] 
 [ERROR] err  Unable to load registry github
 ```
-Using SSH KEY as credentials instead of TOKEN fixed that. On how to use ssh key for your github account see e.g. https://help.github.com/categories/ssh/
+Using SSH KEY as credentials instead of TOKEN fixed that. On how to use ssh key for your github account see e.g. https://help.github.com/categories/ssh/ If this doesn't work, it is also possible to use Terminal and navigate to `won-owner-webapp/src/main/webapp` and enter `npm install`. After the rate error you wll be asked for credentials, enter your github name-password credentials, after that the project should built.
 
 
 ## Out of memory error
