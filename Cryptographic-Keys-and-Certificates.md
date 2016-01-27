@@ -1,12 +1,12 @@
 **NOTE:** The following guide assumes you want to run all services on the same machine. If you deploy these on different machines, use the respective IPs and Paths as suited/desired.
 
 1. We use the Apache Portable Runtime (APR) in the security modules of the Web of Needs. Normally, APR is included in the Tomcat by default. But it could happen that if you install the Tomcat by its Windows installer, APR will not be installed with Tomcat. To be sure that you have APR, check your {TomcatPath}/bin. A DLL file called tcnative-1.dll MUST be there. If you do not have this DLL file you need to add the Tomcat Native Downloads to your {TomcatPath}/bin. Follow the instructions here: http://tomcat.apache.org/download-native.cgi (simply download the zip file and then add the DLL to your {TomcatPath}/bin).
-1. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
-1. Change all instances of `localhost` in the configurations to your your ip (or computer name or domain) if you are not going to run node owner or matcher locally.
-1. Change all instances of keystore/truststore locations to point to a folder where you will store generated keys and certificates (in matcher-service.properties, node.properties and owner.properties), e.g. I used `C:/WoN/Keystore/`). Do not change the file name, just the path. 
-1. Change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
-1. In owner.properties set `http.port` and `node.default.http.port` to `8443`
-1. Copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to values used in previous steps as well (e.g. `"changeit"`, `C:/WoN/Keystore/t-cert.pem`, `C:/WoN/Keystore/t-key.pem`)
+2. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
+3. Change all instances of `localhost` in the configurations to your your ip (or computer name or domain) if you are not going to run node owner or matcher locally.
+4. Change all instances of keystore/truststore locations to point to a folder where you will store generated keys and certificates (in matcher-service.properties, node.properties and owner.properties), e.g. I used `C:/WoN/Keystore/`). Do not change the file name, just the path. 
+5. Change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
+6. In owner.properties set `http.port` and `node.default.http.port` to `8443`
+7. Copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to values used in previous steps as well (e.g. `"changeit"`, `C:/WoN/Keystore/t-cert.pem`, `C:/WoN/Keystore/t-key.pem`)
 ```xml
     <Connector
     clientAuth="wanted" port="8443" minSpareThreads="5" maxSpareThreads="75"
@@ -20,14 +20,14 @@
     SSLVerifyDepth="2"
     sslProtocol="TLS"/>
 ```
-1. Adapt and run the following lines:
+8. In the console navigate to the folder for the keystore created in previous steps (e.g. `C:/WoN/Keystore/`), adapt and run the following lines:
 ```sh
-openssl req -x509 -newkey rsa:2048 -keyout t-key.pem -out t-cert.pem  -passout pass:changeit -days 365 -subj "/CN={YOUR_IP}"
+openssl req -x509 -newkey rsa:2048 -keyout t-key.pem -out t-cert.pem  -passout pass:changeit -days 365 -subj "/CN={YOUR_IP_(or localhost if run locally)}"
 openssl pkcs12 -export -out sometmpfile_deletme -passout pass:changeit -inkey t-key.pem -passin pass:changeit -in t-cert.pem
 {PATH_TO_YOUR_JAVA_INSTALLATION}/bin/keytool.exe -importkeystore -srckeystore sometmpfile_deletme -srcstoretype pkcs12 -destkeystore t-keystore.jks -deststoretype JKS -srcstorepass changeit  -deststorepass changeit
 rm sometmpfile_deletme
 ```
-1. The other keys will be generated automatically when the app is run. Depending on your java-setup it might not be able to generate keys of a relevant length, download and install the [Java Cryptography Extension](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html). There's a readme in the zip detailing it's setup. At the time of this writing, this consists of copying the two jars into `$JAVA_HOME/(jre/)lib/security`. If you don't do this or the jars are in the wrong folder, you'll get an exception like `java.security.InvalidKeyException: Illegal key size` when trying to run the app.
+9. The other keys will be generated automatically when the app is run. Depending on your java-setup it might not be able to generate keys of a relevant length, download and install the [Java Cryptography Extension](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html). There's a readme in the zip detailing it's setup. At the time of this writing, this consists of copying the two jars into `$JAVA_HOME/(jre/)lib/security`. If you don't do this or the jars are in the wrong folder, you'll get an exception like `java.security.InvalidKeyException: Illegal key size` when trying to run the app.
 
 **NOTE:** If you're upgrading a previous setup: During the steps layed out above, I've also updated to Tomcat 8 and I haven't verified that the app also runs on Tomcat 7.
 
