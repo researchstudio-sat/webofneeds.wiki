@@ -6,7 +6,7 @@
 1. Change all instances of keystore/truststore locations to point to a folder where you will store generated keys and certificates (in matcher-service.properties, node.properties and owner.properties), e.g. I used `C:/WoN/Keystore/`). Do not change the file name, just the path. 
 1. Change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
 1. In owner.properties set `http.port` and `node.default.http.port` to `8443`
-1. Copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to those values as well
+1. Copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to values used in previous steps as well (e.g. `"changeit"`, `C:/WoN/Keystore/t-cert.pem`, `C:/WoN/Keystore/t-key.pem`)
 ```xml
     <Connector
     clientAuth="wanted" port="8443" minSpareThreads="5" maxSpareThreads="75"
