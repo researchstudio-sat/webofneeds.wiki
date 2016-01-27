@@ -3,7 +3,7 @@
 1. We use the Apache Portable Runtime (APR) in the security modules of the Web of Needs. Normally, APR is included in the Tomcat by default. But it could happen that if you install the Tomcat by its Windows installer, APR will not be installed with Tomcat. To be sure that you have APR, check your {TomcatPath}/bin. A DLL file called tcnative-1.dll MUST be there. If you do not have this DLL file you need to add the Tomcat Native Downloads to your {TomcatPath}/bin. Follow the instructions here: http://tomcat.apache.org/download-native.cgi (simply download the zip file and then add the DLL to your {TomcatPath}/bin).
 1. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
 1. Change all instances of `localhost` in the configurations to your your ip (or computer name or domain)
-1. Change all instances of key-store (and the like) to point to a folder where you will store generated keys and certificates (`Path/To/Keystore/somefile`, e.g. in matcher-service.properties, node.properties and owner.properties)(I used `C:/WoN/Keystore/`). Do not change the file name, just the path. 
+1. Change all instances of keystore/truststore locations to point to a folder where you will store generated keys and certificates (in matcher-service.properties, node.properties and owner.properties), e.g. I used `C:/WoN/Keystore/`). Do not change the file name, just the path. 
 1. Change the accompanying passwords to something at least 6-letter long (e.g. `"changeit"`)
 1. In owner.properties set `http.port` and `node.default.http.port` to `8443`
 1. Copy the SSL connector statement given below to $TOMCAT/conf/server.xml as a child of the `<Service name="Catalina">`-node and change the password and key-folders there to those values as well
