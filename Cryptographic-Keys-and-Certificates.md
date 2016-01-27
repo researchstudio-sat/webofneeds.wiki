@@ -21,12 +21,14 @@
     sslProtocol="TLS"/>
 ```
 8. In the console navigate to the folder for the keystore created in previous steps (e.g. `C:/WoN/Keystore/`), adapt and run the following lines:
+
 ```sh
 openssl req -x509 -newkey rsa:2048 -keyout t-key.pem -out t-cert.pem  -passout pass:changeit -days 365 -subj "/CN={YOUR_IP_(or localhost if run locally)}"
 openssl pkcs12 -export -out sometmpfile_deletme -passout pass:changeit -inkey t-key.pem -passin pass:changeit -in t-cert.pem
 {PATH_TO_YOUR_JAVA_INSTALLATION}/bin/keytool.exe -importkeystore -srckeystore sometmpfile_deletme -srcstoretype pkcs12 -destkeystore t-keystore.jks -deststoretype JKS -srcstorepass changeit  -deststorepass changeit
 rm sometmpfile_deletme
 ```
+
 9. The other keys will be generated automatically when the app is run. 
 
 10. Depending on your java-setup it might not be able to generate keys of a relevant length. In that case, you need to download and install the [Java Cryptography Extension](e.g. http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html). There's a readme in the zip detailing its setup. At the time of this writing, this consists of copying the two jars into `$JAVA_HOME/(jre/)lib/security`. If you don't do this or the jars are in the wrong folder, you'll get an exception like `java.security.InvalidKeyException: Illegal key size` when trying to run the app.
