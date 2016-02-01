@@ -1,6 +1,9 @@
 **NOTE:** The following guide assumes you want to run all services on the same machine. If you deploy these on different machines, use the respective IPs and Paths as suited/desired.
 
 1. We use the Apache Portable Runtime (APR) in the security modules of the Web of Needs. Normally, APR is included in the Tomcat by default. But it could happen that if you install the Tomcat by its Windows installer, APR will not be installed with Tomcat. To be sure that you have APR, check your {TomcatPath}/bin. A DLL file called tcnative-1.dll MUST be there. If you do not have this DLL file you need to add the Tomcat Native Downloads to your {TomcatPath}/bin. Follow the instructions here: http://tomcat.apache.org/download-native.cgi (simply download the zip file and then add the DLL to your {TomcatPath}/bin).
+
+NOTE: After all the configurations below are done, if you have problems starting the tomcat (cannot be started, or started with the default keys, or complains about key format), most probably the APR library is not set up. Check Tomcat documenentation for OS specific setup, e.g. http://tomcat.apache.org/tomcat-8.0-doc/apr.html
+
 2. Copy the conf-folder: `cp -r conf conf.local` if you haven't done that already.
 3. Change all instances of `localhost` in the configurations to your your ip (or computer name or domain) if you are not going to run node owner or matcher locally.
 4. Change all instances of keystore/truststore locations to point to a folder where you will store generated keys and certificates (in matcher-service.properties, node.properties and owner.properties), e.g. I used `C:/WoN/Keystore/`). Do not change the file name, just the path. 
