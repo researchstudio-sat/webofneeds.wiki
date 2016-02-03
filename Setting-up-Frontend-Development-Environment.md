@@ -40,6 +40,8 @@ Execute the following commands:<br>
 7) `npm install -g jspm bower jspm-bower-endpoint`<br>
 8) run the following command as a prebuild jenkins step: `jspm registry create bower jspm-bower-endpoint`<br>
 
+Note: our jenkins jobs are executed in folder: `/var/lib/jenkins/jobs/...`
+
 ### Development Guidelines
 * [Building with maven](wiki/Building-with-Maven)
 * [Logging](wiki/Logging)
