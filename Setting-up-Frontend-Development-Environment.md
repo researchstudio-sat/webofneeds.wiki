@@ -26,6 +26,8 @@ Go to `webofneeds/webofneeds/won-owner-webapp/src/main/webapp` and run `node_mod
 
 ### Setting up Build Environment in Jenkins
 
+Note: this is only relevant if you want to do automatic testing and deployment with Jenkins. You *don't need this* for regular deployment or a development setup.
+
 Install the following programs:<br>
 1) jenkins (with plugins: git)<br>
 2) maven 3.3.3<br>
