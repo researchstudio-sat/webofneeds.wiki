@@ -31,6 +31,8 @@ openssl pkcs12 -export -out sometmpfile_deletme -passout pass:changeit -inkey t-
 {PATH_TO_YOUR_JAVA_INSTALLATION}/bin/keytool.exe -importkeystore -srckeystore sometmpfile_deletme -srcstoretype pkcs12 -destkeystore t-keystore.jks -deststoretype JKS -srcstorepass changeit  -deststorepass changeit
 rm sometmpfile_deletme
 ```
+(NOTE: this openssl commands can be executed in windows using cygwin)
+
 
 9. The other keys will be generated automatically when the app is run. 
 
