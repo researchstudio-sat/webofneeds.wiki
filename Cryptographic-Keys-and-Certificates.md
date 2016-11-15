@@ -1,3 +1,11 @@
+### Certificate Process on live (matchat.org)
+
+On our live deployment (matchat.org) we are using letsencrypt certificates for services available to the outside users (wonnode & owner reachable via nginx) in addition to self signed certificates (owner internally). 
+
+The letsencrypt certificates outdate every 90 days and then must be manually renewed. The process how to do this is described [here](../../deploy/live_satcluster02/docker-compose.yml).
+
+### General Certificate Information
+
 **NOTE:** The following guide assumes you want to run all services on the same machine. If you deploy these on different machines, use the respective IPs and Paths as suited/desired.
 
 1. We use the Apache Portable Runtime (APR) in the security modules of the Web of Needs. Normally, APR is included in the Tomcat by default. But it could happen that if you install the Tomcat by its Windows installer, APR will not be installed with Tomcat. To be sure that you have APR, check your {TomcatPath}/bin. A DLL file called tcnative-1.dll MUST be there. If you do not have this DLL file you need to add the Tomcat Native Downloads to your {TomcatPath}/bin. Follow the instructions here: http://tomcat.apache.org/download-native.cgi (simply download the zip file and then add the DLL to your {TomcatPath}/bin).  
