@@ -2,7 +2,7 @@
 
 On our live deployment (matchat.org) we are using letsencrypt certificates for services available to the outside users (wonnode & owner reachable via nginx) in addition to self signed certificates (owner internally). 
 
-The letsencrypt certificates outdate every 90 days and then must be manually renewed. The process how to do this is described [here](../../webofneeds/tree/master/webofneeds/won-docker/deploy/live_satsatvm01/docker-compose.yml).
+The letsencrypt certificates outdate every 90 days and then must be manually renewed. The process how to do this is described [here](../../webofneeds/tree/master/webofneeds/won-docker/deploy/live_satvm01/docker-compose.yml).
 
 ### General Certificate Information
 
