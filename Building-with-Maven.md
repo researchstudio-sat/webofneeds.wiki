@@ -4,9 +4,11 @@ To build the project, go to the webofneeds folder and type
 
 `mvn install`
 
+HINT: there may be problems with some maven versions, choose the newest maven version. maven 3.3.3 is working for us. 
+
 This will build the whole project, including some larger artifacts that you may or may not need. To skip building all of those, use 
 
-`mvn install -P skip-frontend,skip-matcher-uberjar,skip-tests,skip-bot-uberjar,skip-matcher-rescal-uberjar,skip-node-webapp-war,skip-owner-webapp-war`
+`mvn install -P skip-frontend,skip-matcher-uberjar,skip-bot-uberjar,skip-matcher-rescal-uberjar,skip-node-webapp-war,skip-owner-webapp-war,skip-tests`
 
 Details:
 * `/webofneeds/won-node-webapp/target/won-node-webapp-[version].war`: the web application for the WoN node (the linked data server and communication node)
@@ -23,30 +25,6 @@ Details:
   * skip this using the maven profile 'skip-matcher-uberjar'
 * `/webofneeds/won-matcher-rescal/target/won-matcher-rescal.jar`: a jar file that includes all the necessary dependencies for running a [RESCAL](https://github.com/nzhiltsov/Ext-RESCAL) based matcher.
   * skip this using the maven profile 'skip-matcher-rescal-uberjar'
-
-
-
-
-WARNING: the artifacts (war files) will be **huge** and may take a **long time** to build, especially if your virus scanner is configured to perform an on-access scan each jar file :). See [below](Building-with-Maven#building-quickly-includes-a-manual-configuration-step) for a fix.
-
-HINT: there may be problems with some maven versions, choose the newest maven version. maven 3.3.3 is working for us 
-
-## Building quickly (includes a manual configuration step)
-As we said above, the war files you get with `mvn install` are huge and the build takes long because of a large number of dependencies that have to be copied to the `lib` folder each time. Here's the fix:
-* go to the toplevel `webofneeds` folder and do
-`mvn clean install -Pcopy-project-dependencies,skip-dependencies` (adding other skip-* profiles of your choice, as explained above)
-
-1. All the **dependencies are copied** to `target/copiedDependencies`
-2. The war files are built **without the dependencies** (except for those from within the project)
-
-Now you have to do this:
-
-1. **Copy the dependencies** to your tomcat's **shared libraries folder** (see Tomcat [documentation](http://tomcat.apache.org/tomcat-8.0-doc/appdev/deployment.html#Shared_Library_Files)) 
-2. Deploy the war files to the tomcat server
-
-## Building quickly (after the manual configuration step is done)
-
-`mvn clean install -Pskip-dependencies,skip-tests` or
 
 # Other maven profiles
 In addition to the profiles mentioned above, there are several profiles available for building in Maven:
