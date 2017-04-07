@@ -2,7 +2,6 @@ To build the project, go to the webofneeds folder and type
 
 `mvn install`
 
-HINT: there may be problems with some maven versions, choose the newest maven version. maven 3.3.3 is working for us. 
 
 This will build the whole project, including some larger artifacts that you may or may not need. To skip building all of those, use 
 
@@ -23,6 +22,9 @@ Details:
   * skip this using the maven profile 'skip-matcher-uberjar'
 * `/webofneeds/won-matcher-rescal/target/won-matcher-rescal.jar`: a jar file that includes all the necessary dependencies for running a [RESCAL](https://github.com/nzhiltsov/Ext-RESCAL) based matcher.
   * skip this using the maven profile 'skip-matcher-rescal-uberjar'
+
+HINT: there may be problems with some maven versions, choose the newest maven version. maven 3.3.3 is working for us. 
+
 
 # Other maven profiles
 In addition to the profiles mentioned above, there are several profiles available for building in Maven:
