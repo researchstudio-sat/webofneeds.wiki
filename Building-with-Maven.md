@@ -34,6 +34,10 @@ In addition to the profiles mentioned above, there are several profiles availabl
 * `no-warn` - suppresses warnings
 * `skip-tests` - skips the tests
 
+# Running the services
+Follow the guide [Single-Machine-Setup-for-Developers](../Single-Machine-Setup-for-Developers).
+
+
 # Speeding up server startup
 At startup, the jasper compiler seems to scan all jar files that are not explicitly excluded for tag library descriptors. We don't really need this, as we don't use JSPs. Therefore, all our common libs should be excluded from scanning. A list of these files can be found in 
 ```
