@@ -1,5 +1,3 @@
-# Building for the Impatient
-## Building slowly but easily
 To build the project, go to the webofneeds folder and type
 
 `mvn install`
@@ -34,7 +32,7 @@ In addition to the profiles mentioned above, there are several profiles availabl
 * `no-warn` - suppresses warnings
 * `skip-tests` - skips the tests
 
-### Speeding up server startup
+# Speeding up server startup
 At startup, the jasper compiler seems to scan all jar files that are not explicitly excluded for tag library descriptors. We don't really need this, as we don't use JSPs. Therefore, all our common libs should be excluded from scanning. A list of these files can be found in 
 ```
 /toolconfig/tomcat/tomcat-jasper-scan-exclude-jars.txt
