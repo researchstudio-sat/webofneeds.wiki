@@ -1,9 +1,6 @@
-### Installation
+# Where to Find Documentation
+* An overview is in the main [`/webofneeds/README.md`](https://github.com/researchstudio-sat/webofneeds/) file
+* Information specific to one of the modules is the `/webofneeds/webofneeds/[module]/README.md` file of the module (e.g., [`webofneeds/won-bot/README.md`](https://github.com/researchstudio-sat/webofneeds/tree/master/webofneeds/won-bot) or in the `/webofneeds/webofneeds/[module]/doc` folder of each module.
+* General documentation is in the [`/webofneeds/documentation`](https://github.com/researchstudio-sat/webofneeds/tree/master/documentation) folder
 
-1. [Building with Maven](wiki/Building-with-Maven)
-1. [Setting up the Crypto](wiki/Cryptographic-Keys-and-Certificates)
-1. [Installation Instruction for setting up the node web application](wiki/setting-up-the-web-apps)
-1. [Setting up the owner web application](wiki/Setting-up-Frontend-Development-Environment)
-1. [Matching service](wiki/matching-service)
 
-If you are having problems have a look at [Troubleshooting](wiki/Troubleshooting).
